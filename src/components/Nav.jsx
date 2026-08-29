@@ -1,144 +1,114 @@
 // src/components/Nav.jsx
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
 
-const NAV_LINKS = [
-  { href: '#about',    label: 'About'    },
-  { href: '#projects', label: 'Projects' },
-  { href: '#skills',   label: 'Skills'   },
-  { href: '#journey',  label: 'Journey'  },
-  { href: '#contact',  label: 'Contact'  },
+const NAV_ITEMS = [
+  { label: 'Projects', target: '#projects' },
+  { label: 'Systems',  target: '#systems'  },
+  { label: 'About',    target: '#about'    },
+  { label: 'Journey',  target: '#journey'  },
+  { label: 'Contact',  target: '#contact'  },
 ]
 
+function scrollTo(selector) {
+  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' })
+}
+
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled]     = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const location = useLocation()
-  const isHome = location.pathname === '/'
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close drawer on route change
   useEffect(() => {
-    setDrawerOpen(false)
-  }, [location])
-
-  // Lock body scroll when drawer is open
-  useEffect(() => {
-    if (drawerOpen) {
-      document.body.classList.add('no-scroll')
-    } else {
-      document.body.classList.remove('no-scroll')
-    }
+    document.body.classList.toggle('no-scroll', drawerOpen)
     return () => document.body.classList.remove('no-scroll')
   }, [drawerOpen])
 
-  const handleNavClick = (href) => {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') setDrawerOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const handleNav = (target) => {
     setDrawerOpen(false)
-    if (!isHome) {
-      // Navigate home first, then scroll
-      window.location.href = `/${href}`
-      return
-    }
-    const el = document.querySelector(href)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
+    setTimeout(() => scrollTo(target), drawerOpen ? 320 : 0)
   }
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'scrolled' : ''}`} role="banner">
+      <nav className={`nav${scrolled ? ' scrolled' : ''}`} role="navigation" aria-label="Main navigation">
         <div className="container nav__inner">
           {/* Logo */}
-          <Link
-            to="/"
+          <button
             className="nav__logo"
-            aria-label="Mohith — Home"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Scroll to top"
+            id="nav-logo"
           >
-            mohith.gr
-          </Link>
+            mohith<span>.</span>gr
+          </button>
 
           {/* Desktop links */}
-          <nav aria-label="Primary navigation">
-            <ul className="nav__links" role="list">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <button
-                    className="nav__link"
-                    onClick={() => handleNavClick(link.href)}
-                    aria-label={`Navigate to ${link.label}`}
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="nav__links" role="list">
+            {NAV_ITEMS.map(({ label, target }) => (
+              <button
+                key={label}
+                className="nav__link"
+                onClick={() => handleNav(target)}
+                role="listitem"
+                id={`nav-${label.toLowerCase()}`}
+                aria-label={`Navigate to ${label} section`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
-          {/* Resume CTA */}
-          <a
-            href="#"
-            className="nav__cta"
-            aria-label="Download resume (coming soon)"
+          {/* Resume — placeholder, disabled until PDF exists */}
+          <span
+            className="nav__resume"
+            style={{ opacity: 0.4, cursor: 'not-allowed' }}
             title="Resume — coming soon"
+            aria-disabled="true"
           >
-            Resume ↗
-          </a>
+            Resume
+          </span>
 
-          {/* Hamburger */}
+          {/* Mobile burger */}
           <button
-            className={`nav__menu-btn ${drawerOpen ? 'open' : ''}`}
-            onClick={() => setDrawerOpen(!drawerOpen)}
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-nav"
+            className={`nav__burger${drawerOpen ? ' open' : ''}`}
+            onClick={() => setDrawerOpen((v) => !v)}
             aria-label={drawerOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={drawerOpen}
+            id="nav-burger"
           >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
+            <span /><span /><span />
           </button>
         </div>
-      </header>
+      </nav>
 
       {/* Mobile drawer */}
-      <div
-        id="mobile-nav"
-        className={`nav__drawer ${drawerOpen ? 'open' : ''}`}
+      <nav
+        className={`nav__drawer${drawerOpen ? ' open' : ''}`}
+        aria-label="Mobile navigation"
         aria-hidden={!drawerOpen}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Navigation menu"
       >
-        <nav aria-label="Mobile navigation">
-          <ul role="list" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <button
-                  className="nav__drawer-link"
-                  onClick={() => handleNavClick(link.href)}
-                >
-                  {link.label}
-                </button>
-              </li>
-            ))}
-            <li>
-              <a
-                href="#"
-                className="nav__drawer-link"
-                style={{ opacity: 0.5 }}
-                title="Coming soon"
-              >
-                Resume ↗
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+        {NAV_ITEMS.map(({ label, target }) => (
+          <button
+            key={label}
+            className="nav__drawer-link"
+            onClick={() => handleNav(target)}
+            tabIndex={drawerOpen ? 0 : -1}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
     </>
   )
 }

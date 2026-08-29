@@ -1,82 +1,152 @@
 // src/data/skills.js
+// Evidence-based only. Every technology listed is used in at least one project above.
+// No C++, no Java — not sufficiently used to warrant portfolio display.
+// No standalone DSA block — DSA practice is real but isn't demonstrated in a project.
 
 export const skillDomains = [
   {
-    id: 'programming',
-    title: 'Programming',
-    color: 'cyan',
+    id: 'languages',
+    title: 'Languages',
+    accent: 'blue',
     skills: [
-      { name: 'Python', projects: ['ContextMesh', 'Spam Classifier', 'HAR', 'Titanic', 'Trekking App'] },
-      { name: 'JavaScript', projects: ['Portfolio', 'Web Projects'] },
-      { name: 'C++', projects: ['DSA Practice'] },
-      { name: 'Java', projects: ['DSA Practice'] },
-      { name: 'SQL', projects: ['Trekking App', 'Data Analysis'] },
-    ],
-  },
-  {
-    id: 'web',
-    title: 'Web',
-    color: 'green',
-    skills: [
-      { name: 'React', projects: ['Portfolio'] },
-      { name: 'Flask', projects: ['Trekking App'] },
-      { name: 'HTML / CSS', projects: ['Portfolio', 'Trekking App'] },
-      { name: 'Jinja2', projects: ['Trekking App'] },
-      { name: 'Node.js', projects: ['Web Projects'] },
-      { name: 'SQLite', projects: ['Trekking App'] },
+      {
+        name: 'Python',
+        note: 'Primary language',
+        projects: ['ContextMesh', 'SMS Classifier', 'Activity Recognition', 'Titanic'],
+      },
+      {
+        name: 'JavaScript',
+        note: 'Web / frontend',
+        projects: ['This portfolio'],
+      },
+      {
+        name: 'HTML & CSS',
+        note: 'Structure and styling',
+        projects: ['This portfolio'],
+      },
+      {
+        name: 'SQL',
+        note: 'Queries and data access',
+        projects: ['Data analysis work'],
+      },
     ],
   },
   {
     id: 'ai-ml',
     title: 'AI / ML',
-    color: 'amber',
+    accent: 'blue',
     skills: [
-      { name: 'RAG (Retrieval-Augmented Generation)', projects: ['ContextMesh'] },
-      { name: 'scikit-learn', projects: ['Spam Classifier', 'HAR', 'Titanic'] },
-      { name: 'NLTK', projects: ['Spam Classifier', 'ContextMesh'] },
-      { name: 'FAISS', projects: ['ContextMesh'] },
-      { name: 'LangChain', projects: ['ContextMesh'] },
-      { name: 'LLM APIs', projects: ['ContextMesh'] },
-      { name: 'Whisper (ASR)', projects: ['ContextMesh'] },
-      { name: 'OCR', projects: ['ContextMesh'] },
-      { name: 'Embeddings', projects: ['ContextMesh'] },
-      { name: 'Streamlit', projects: ['Spam Classifier', 'HAR'] },
+      {
+        name: 'RAG (Retrieval-Augmented Generation)',
+        note: 'Architecture + implementation',
+        projects: ['ContextMesh'],
+      },
+      {
+        name: 'scikit-learn',
+        note: 'Classification, evaluation',
+        projects: ['SMS Classifier', 'Activity Recognition', 'Titanic'],
+      },
+      {
+        name: 'NLTK',
+        note: 'Text preprocessing',
+        projects: ['SMS Classifier', 'ContextMesh'],
+      },
+      {
+        name: 'FAISS',
+        note: 'Vector similarity search',
+        projects: ['ContextMesh'],
+      },
+      {
+        name: 'LangChain',
+        note: 'LLM orchestration',
+        projects: ['ContextMesh'],
+      },
+      {
+        name: 'Embeddings',
+        note: 'Text vectorization',
+        projects: ['ContextMesh'],
+      },
+      {
+        name: 'Whisper',
+        note: 'Audio transcription',
+        projects: ['ContextMesh'],
+      },
+      {
+        name: 'Streamlit',
+        note: 'ML app interfaces',
+        projects: ['SMS Classifier', 'Activity Recognition'],
+      },
     ],
   },
   {
     id: 'data',
     title: 'Data',
-    color: 'cyan',
+    accent: 'amber',
     skills: [
-      { name: 'Pandas', projects: ['Spam Classifier', 'HAR', 'Titanic'] },
-      { name: 'NumPy', projects: ['Spam Classifier', 'HAR', 'Titanic'] },
-      { name: 'Matplotlib / Seaborn', projects: ['Titanic', 'HAR'] },
-      { name: 'SQL / SQLite', projects: ['Trekking App'] },
+      {
+        name: 'Pandas',
+        note: 'Data manipulation',
+        projects: ['SMS Classifier', 'Activity Recognition', 'Titanic'],
+      },
+      {
+        name: 'NumPy',
+        note: 'Numerical computing',
+        projects: ['SMS Classifier', 'Activity Recognition', 'Titanic'],
+      },
+      {
+        name: 'Matplotlib / Seaborn',
+        note: 'Visualization',
+        projects: ['Titanic', 'Activity Recognition'],
+      },
     ],
   },
   {
-    id: 'dsa',
-    title: 'DSA',
-    color: 'green',
+    id: 'web',
+    title: 'Web / Backend',
+    accent: 'green',
     skills: [
-      { name: 'Arrays & Hashing', projects: [] },
-      { name: 'Binary Search', projects: [] },
-      { name: 'Linked Lists', projects: [] },
-      { name: 'Trees & BST', projects: [] },
-      { name: 'Graphs (BFS/DFS)', projects: [] },
-      { name: 'Dynamic Programming', projects: [] },
-      { name: 'Recursion & Backtracking', projects: [] },
+      {
+        name: 'React',
+        note: 'Component-based UI',
+        projects: ['This portfolio'],
+      },
+      {
+        name: 'Flask',
+        note: 'Python web framework',
+        projects: ['Past backend projects'],
+      },
+      {
+        name: 'REST APIs',
+        note: 'HTTP interface design',
+        projects: ['Backend work'],
+      },
+      {
+        name: 'SQLite',
+        note: 'Embedded database',
+        projects: ['Backend projects'],
+      },
     ],
   },
   {
     id: 'tools',
-    title: 'Tools & Environment',
-    color: 'muted',
+    title: 'Tools',
+    accent: 'muted',
     skills: [
-      { name: 'Git / GitHub', projects: ['All Projects'] },
-      { name: 'VS Code', projects: ['All Projects'] },
-      { name: 'Linux / WSL', projects: ['Development'] },
-      { name: 'Vite', projects: ['Portfolio'] },
+      {
+        name: 'Git & GitHub',
+        note: 'Version control',
+        projects: ['All projects'],
+      },
+      {
+        name: 'Linux / WSL',
+        note: 'Dev environment',
+        projects: ['All projects'],
+      },
+      {
+        name: 'VS Code',
+        note: 'Editor',
+        projects: ['All projects'],
+      },
     ],
   },
 ];

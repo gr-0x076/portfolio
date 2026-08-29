@@ -1,5 +1,4 @@
 // src/sections/Contact.jsx
-import { Mail, ArrowUpRight } from 'lucide-react'
 import useScrollReveal from '../components/useScrollReveal'
 
 const GithubIcon = ({ size = 16 }) => (
@@ -14,32 +13,43 @@ const LinkedinIcon = ({ size = 16 }) => (
   </svg>
 )
 
-const CONTACT_LINKS = [
+const MailIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+    <polyline points="22,6 12,13 2,6"/>
+  </svg>
+)
+
+const ArrowUpRight = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <line x1="7" y1="17" x2="17" y2="7"/>
+    <polyline points="7 7 17 7 17 17"/>
+  </svg>
+)
+
+const LINKS = [
   {
     id: 'contact-email',
-    label: 'Email',
+    label: 'EMAIL',
     value: 'grmohith06@gmail.com',
     href: 'mailto:grmohith06@gmail.com',
-    Icon: Mail,
-    ariaLabel: 'Send email to Mohith',
+    Icon: MailIcon,
     external: false,
   },
   {
     id: 'contact-github',
-    label: 'GitHub',
+    label: 'GITHUB',
     value: 'github.com/gr-0x076',
     href: 'https://github.com/gr-0x076',
     Icon: GithubIcon,
-    ariaLabel: 'View GitHub profile',
     external: true,
   },
   {
     id: 'contact-linkedin',
-    label: 'LinkedIn',
+    label: 'LINKEDIN',
     value: 'linkedin.com/in/mohith-gr-b25a6a34b',
     href: 'https://www.linkedin.com/in/mohith-gr-b25a6a34b',
     Icon: LinkedinIcon,
-    ariaLabel: 'View LinkedIn profile',
     external: true,
   },
 ]
@@ -47,81 +57,77 @@ const CONTACT_LINKS = [
 const AVAILABLE_FOR = [
   'Engineering internships',
   'Hackathon collaborations',
-  'Interesting technical projects',
+  'Interesting technical problems',
   'Open source contributions',
-  'Learning from experienced engineers',
 ]
 
 export default function Contact() {
-  const leftRef = useScrollReveal()
+  const leftRef  = useScrollReveal()
   const rightRef = useScrollReveal()
 
   return (
     <section className="section contact" id="contact" aria-label="Contact">
       <div className="container">
-        <div className="section-label" aria-hidden="true">
-          <span className="section-label__index">06</span>
-          <div className="section-label__line" />
-          <span className="section-label__text">Contact</span>
+        <div className="section-label">
+          <span className="section-label__num">07</span>
+          <div className="section-label__sep" aria-hidden="true" />
+          <span className="section-label__text">Open Channel</span>
         </div>
 
-        <div className="contact__inner">
+        <div className="contact__grid">
           {/* Left */}
-          <div ref={leftRef} className="anim-fade-up">
+          <div ref={leftRef}>
             <h2 className="contact__heading">
-              Let's build<br />something.
+              Let's build<br />
+              <span>something.</span>
             </h2>
-            <p className="contact__subtext">
-              I'm actively looking for internships, hackathons, and engineering
-              opportunities. If you're working on something interesting — in AI,
-              systems, or full-stack — I'd like to hear about it.
+            <p className="contact__sub">
+              If you're working on something worth building — in AI,
+              backend systems, or full-stack engineering — I want to hear about it.
+              Also always up for hackathons.
             </p>
 
-            <div
-              className="contact__available"
-              role="list"
-              aria-label="Available for"
-            >
+            <div className="contact__avails" aria-label="Available for">
               {AVAILABLE_FOR.map((item) => (
-                <div key={item} className="contact__avail-item" role="listitem">
-                  {item}
-                </div>
+                <div key={item} className="contact__avail">{item}</div>
               ))}
             </div>
 
             <a
               href="mailto:grmohith06@gmail.com"
               className="btn btn--primary"
-              id="contact-email-btn"
+              id="contact-email-cta"
               aria-label="Send Mohith an email"
             >
-              <Mail size={14} aria-hidden="true" />
+              <MailIcon size={14} />
               Send Email
             </a>
           </div>
 
-          {/* Right — contact cards */}
-          <div ref={rightRef} className="anim-fade-up delay-2">
+          {/* Right */}
+          <div ref={rightRef}>
             <div className="contact__links" role="list" aria-label="Contact channels">
-              {CONTACT_LINKS.map(({ id, label, value, href, Icon, ariaLabel, external }) => (
+              {LINKS.map(({ id, label, value, href, Icon, external }) => (
                 <a
                   key={id}
                   href={href}
                   id={id}
                   className="contact__link"
-                  aria-label={ariaLabel}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
                   role="listitem"
+                  aria-label={`${label}: ${value}`}
                 >
                   <div className="contact__link-left">
-                    <Icon size={16} color="var(--text-muted)" />
+                    <div className="contact__link-icon">
+                      <Icon size={15} />
+                    </div>
                     <div>
                       <div className="contact__link-label">{label}</div>
-                      <div className="contact__link-value">{value}</div>
+                      <div className="contact__link-val">{value}</div>
                     </div>
                   </div>
-                  <ArrowUpRight size={14} color="var(--text-muted)" aria-hidden="true" />
+                  <ArrowUpRight size={13} />
                 </a>
               ))}
             </div>

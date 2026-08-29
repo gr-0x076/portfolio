@@ -1,34 +1,37 @@
 // src/components/useScrollReveal.js
-// Intersection Observer hook for scroll-triggered animations
+// Intersection Observer hook for scroll-based fade-up animation.
+// Attaches 'visible' class when element enters viewport.
+
 import { useEffect, useRef } from 'react'
 
-export default function useScrollReveal(options = {}) {
+export default function useScrollReveal(threshold = 0.12) {
   const ref = useRef(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
-    // Respect reduced motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
-      el.classList.add('is-visible')
+    // Respect reduced-motion preference
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.add('visible')
       return
     }
+
+    el.classList.add('fade-up')
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add('is-visible')
-          observer.disconnect()
+          entry.target.classList.add('visible')
+          observer.unobserve(entry.target)
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px', ...options }
+      { threshold, rootMargin: '0px 0px -40px 0px' }
     )
 
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [threshold])
 
   return ref
 }

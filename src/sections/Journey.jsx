@@ -1,28 +1,25 @@
-// src/sections/Journey.jsx
+// src/sections/Journey.jsx  (Flight Log — timeline)
 import { timelineItems } from '../data/timeline'
 import useScrollReveal from '../components/useScrollReveal'
 
-function TimelineItem({ item, index }) {
+function LogEntry({ item, idx }) {
   const ref = useScrollReveal()
+  const isActive = item.status === 'active'
 
   return (
-    <div
-      ref={ref}
-      className={`timeline-item anim-fade-up delay-${Math.min(index + 1, 8)}`}
-      role="article"
-      aria-label={item.title}
-    >
+    <div ref={ref} className={`log-entry d${Math.min(idx + 1, 8)}`}>
       <div
-        className={`timeline-item__dot ${item.status === 'active' ? 'timeline-item__dot--active' : ''}`}
+        className={`log-entry__dot${isActive ? ' log-entry__dot--active' : ''}`}
         aria-hidden="true"
       />
-      <div className="timeline-item__date font-mono">{item.date}</div>
-      <h3 className="timeline-item__title">{item.title}</h3>
-      <p className="timeline-item__desc">{item.desc}</p>
+      <div className="log-entry__phase">{item.phase}</div>
+      <div className="log-entry__period">{item.period}</div>
+      <h3 className="log-entry__title">{item.title}</h3>
+      <p className="log-entry__desc">{item.desc}</p>
       {item.tags.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--sp-2)', marginTop: 'var(--sp-3)' }}>
-          {item.tags.map((tag) => (
-            <span key={tag} className="tag tag--active">{tag}</span>
+        <div className="log-entry__tags" aria-label={`Tags: ${item.tags.join(', ')}`}>
+          {item.tags.map((t) => (
+            <span key={t} className={`tag${isActive ? ' tag--lit' : ''}`}>{t}</span>
           ))}
         </div>
       )}
@@ -31,34 +28,29 @@ function TimelineItem({ item, index }) {
 }
 
 export default function Journey() {
-  const headerRef = useScrollReveal()
+  const hdrRef = useScrollReveal()
 
   return (
     <section className="section journey" id="journey" aria-label="Technical journey">
       <div className="container">
-        <div className="section-label" aria-hidden="true">
-          <span className="section-label__index">04</span>
-          <div className="section-label__line" />
-          <span className="section-label__text">Journey</span>
+        <div className="section-label">
+          <span className="section-label__num">05</span>
+          <div className="section-label__sep" aria-hidden="true" />
+          <span className="section-label__text">Flight Log</span>
         </div>
 
-        <div ref={headerRef} className="anim-fade-up" style={{ marginBottom: 'var(--sp-16)' }}>
+        <div ref={hdrRef} style={{ marginBottom: 'var(--sp-14)' }}>
           <h2 className="section-header">How I got here</h2>
-          <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-lg)', marginTop: 'var(--sp-4)', maxWidth: 560 }}>
-            Not a highlight reel — a real progression.
-            Learning → Experimenting → Building → Debugging → Shipping.
+          <p className="section-sub">
+            Real progression — not a highlight reel.
+            Learning, building, breaking, debugging, shipping.
           </p>
         </div>
 
-        <div
-          className="timeline"
-          role="list"
-          aria-label="Technical timeline"
-          style={{ maxWidth: 720 }}
-        >
+        <div className="flight-log" role="list" aria-label="Technical timeline">
           {timelineItems.map((item, i) => (
             <div key={item.id} role="listitem">
-              <TimelineItem item={item} index={i} />
+              <LogEntry item={item} idx={i} />
             </div>
           ))}
         </div>
