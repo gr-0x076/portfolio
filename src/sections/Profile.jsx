@@ -1,16 +1,18 @@
-// src/sections/Profile.jsx  (About section — short version)
+// src/sections/Profile.jsx  (About section)
+// Fix: about__fact uses flex, but key/val need proper element structure.
+// Also: grid layout fixed so bio column doesn't compress to ~40% width.
 import useScrollReveal from '../components/useScrollReveal'
 
 const FACTS = [
-  { key: 'Currently',     val: 'Building AI/ML projects, practicing DSA, learning system design' },
-  { key: 'Looking for',   val: 'Engineering internships, hackathon teams, interesting problems' },
-  { key: 'Also into',     val: 'Running, films, reading' },
-  { key: 'Reach me at',   val: 'grmohith06@gmail.com' },
+  { key: 'Currently',   val: 'Building AI/ML projects, practicing DSA, learning system design' },
+  { key: 'Looking for', val: 'Engineering internships, hackathon teams, interesting problems' },
+  { key: 'Also into',   val: 'Running, films, reading' },
+  { key: 'Reach me at', val: 'grmohith06@gmail.com' },
 ]
 
 export default function Profile() {
-  const bodyRef  = useScrollReveal()
-  const sideRef  = useScrollReveal()
+  const bodyRef = useScrollReveal()
+  const sideRef = useScrollReveal()
 
   return (
     <section className="section about" id="about" aria-label="About Mohith">
@@ -32,31 +34,34 @@ export default function Profile() {
               I'm studying at <strong>Scaler School of Technology</strong> (B.Eng CS)
               and simultaneously pursuing a <strong>BS in Data Science at IIT Madras</strong>.
               I started writing code, broke things, debugged them, and slowly
-              developed an intuition for how systems work — and more importantly, why they fail.
+              developed an intuition for how systems work — and more importantly,
+              why they fail.
             </p>
 
-            <p className="about__bio">
-              My work sits at the intersection of <strong>machine learning, retrieval systems,
-              and backend engineering</strong>. I'm drawn to problems where the difficulty
-              isn't just the algorithm — it's the architecture, the data pipeline, and the
-              failure modes you didn't see coming.
+            <p className="about__bio" style={{ marginTop: 'var(--sp-4)' }}>
+              My work sits at the intersection of <strong>machine learning,
+              retrieval systems, and backend engineering</strong>. I'm drawn
+              to problems where the difficulty isn't just the algorithm — it's
+              the architecture, the data pipeline, and the failure modes you
+              didn't see coming.
             </p>
 
-            <div className="about__facts" role="list">
+            {/* Facts table */}
+            <dl className="about__facts">
               {FACTS.map(({ key, val }) => (
-                <div key={key} className="about__fact" role="listitem">
-                  <span className="about__fact-key">{key}</span>
-                  <span>{val}</span>
+                <div key={key} className="about__fact">
+                  <dt className="about__fact-key">{key}</dt>
+                  <dd className="about__fact-val">{val}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
 
           {/* Right — education sidebar */}
           <div ref={sideRef} className="about__sidebar">
-            <div
+            <p
+              className="mono"
               style={{
-                fontFamily: 'var(--font-mono)',
                 fontSize: 'var(--text-xs)',
                 color: 'var(--text-muted)',
                 letterSpacing: '0.2em',
@@ -65,7 +70,7 @@ export default function Profile() {
               }}
             >
               Education
-            </div>
+            </p>
 
             <article className="edu-card" aria-label="Scaler School of Technology">
               <div className="edu-card__bar" aria-hidden="true" />
@@ -85,7 +90,6 @@ export default function Profile() {
               </div>
             </article>
 
-            {/* Status badge */}
             <div
               style={{
                 marginTop: 'var(--sp-5)',
@@ -96,10 +100,17 @@ export default function Profile() {
             >
               <span
                 className="dot dot--pulse"
-                style={{ background: 'var(--green)', width: 6, height: 6 }}
+                style={{ background: 'var(--green)', width: 6, height: 6, flexShrink: 0 }}
                 aria-hidden="true"
               />
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--text-xs)', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
+              <span
+                className="mono"
+                style={{
+                  fontSize: 'var(--text-xs)',
+                  color: 'var(--text-muted)',
+                  letterSpacing: '0.1em',
+                }}
+              >
                 Open to opportunities
               </span>
             </div>

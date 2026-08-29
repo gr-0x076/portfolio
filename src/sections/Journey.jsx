@@ -1,4 +1,7 @@
-// src/sections/Journey.jsx  (Flight Log — timeline)
+// src/sections/Journey.jsx  (Flight Log)
+// Fix: removed role="list/listitem" wrapper divs — they were harmless for
+// the timeline (it's a block layout not grid) but simplifying them prevents
+// any potential cascade issues with the flight-log positioning rules.
 import { timelineItems } from '../data/timeline'
 import useScrollReveal from '../components/useScrollReveal'
 
@@ -7,23 +10,27 @@ function LogEntry({ item, idx }) {
   const isActive = item.status === 'active'
 
   return (
-    <div ref={ref} className={`log-entry d${Math.min(idx + 1, 8)}`}>
+    <article
+      ref={ref}
+      className={`log-entry d${Math.min(idx + 1, 8)}`}
+      aria-label={item.title}
+    >
       <div
         className={`log-entry__dot${isActive ? ' log-entry__dot--active' : ''}`}
         aria-hidden="true"
       />
-      <div className="log-entry__phase">{item.phase}</div>
-      <div className="log-entry__period">{item.period}</div>
+      <p className="log-entry__phase">{item.phase}</p>
+      <p className="log-entry__period">{item.period}</p>
       <h3 className="log-entry__title">{item.title}</h3>
       <p className="log-entry__desc">{item.desc}</p>
       {item.tags.length > 0 && (
-        <div className="log-entry__tags" aria-label={`Tags: ${item.tags.join(', ')}`}>
+        <div className="log-entry__tags">
           {item.tags.map((t) => (
             <span key={t} className={`tag${isActive ? ' tag--lit' : ''}`}>{t}</span>
           ))}
         </div>
       )}
-    </div>
+    </article>
   )
 }
 
@@ -47,11 +54,9 @@ export default function Journey() {
           </p>
         </div>
 
-        <div className="flight-log" role="list" aria-label="Technical timeline">
+        <div className="flight-log">
           {timelineItems.map((item, i) => (
-            <div key={item.id} role="listitem">
-              <LogEntry item={item} idx={i} />
-            </div>
+            <LogEntry key={item.id} item={item} idx={i} />
           ))}
         </div>
       </div>
