@@ -6,16 +6,16 @@ Interactive engineering portfolio for **Mohith GR** — CS & Data Science underg
 
 ## Highlights
 
-- **Real-Time WebGL Eigen-Manifold:** Custom GLSL topographic iso-contour surface and spectral particles in Three.js with cursor ripple, scroll-choreographed camera rig, dynamic accent shifts, and tiered quality fallback (`HIGH / LITE / OFF`).
-- **Smooth Motion System:** Lenis inertial scrolling synced to GSAP `ScrollTrigger` with masked line-by-line typography reveals and `prefers-reduced-motion` support.
-- **Open-Source Ledger:** Filterable PR tracker with expandable code diffs and links to upstream PRs and engineering logs.
-- **Interactive System Dossiers:** Click any flagship project for a live architecture breakdown — including a playable **Pulse Incident Engine FSM**, **Cassava V1 → V2** benchmark & per-class metrics, **ProofGraph 4-gate pipeline**, and **ContextMesh** weighted retrieval sandbox.
+- **Real-Time WebGL Eigen-Manifold:** Lazy-loaded custom GLSL topographic iso-contour surface and spectral particles in Three.js with cursor ripple, scroll-choreographed camera rig, dynamic accent shifts, and tiered quality fallback (`HIGH / LITE / OFF`).
+- **Smooth Motion System:** Lenis inertial scrolling synced to GSAP `ScrollTrigger` with masked hero reveals and `prefers-reduced-motion` support (without hiding below-the-fold text from `Ctrl+F`).
+- **Open-Source Ledger:** Filterable PR tracker showing exact upstream GitHub diffs and Work Journal links.
+- **Solo-First 2×3 Systems Showcase & Interactive Dossiers:** Cassava Leaf Disease (`0.8875` Private LB with real training curve & confusion matrix plots), Exam Management Portal (`4,945` LOC Flask), Custom POSIX Shell (`934` LOC Java), ContextMesh (weighted overlap retrieval sandbox), Intent-Based Session Recommender (baseline ladder), and Pulse Incident Engine (playable 7-state FSM).
 - **`⌘K` Command Palette & `>_` POSIX Shell:** Keyboard-first navigation plus a web shell featuring Tab longest-common-prefix completion (tribute to the Java POSIX shell).
-- **Printable CV Modal:** Instant preview & Print-to-PDF resume view.
+- **1-Page Resume PDF:** Generated cleanly via [`scripts/build_resume_pdf.py`](./scripts/build_resume_pdf.py) to `public/Mohith_GR_Resume.pdf` (phone number omitted from public copy; set `RESUME_PHONE` env var locally for private recruiter sends).
 
 ## Original Version
 
-My very first hand-coded HTML/CSS portfolio (October 2025) is preserved on the [`archive/v1-handcoded`](https://github.com/gr-0x076/portfolio/tree/archive/v1-handcoded) branch.
+My first hand-coded HTML/CSS portfolio (October 2025) is preserved on the [`archive/v1-handcoded`](https://github.com/gr-0x076/portfolio/tree/archive/v1-handcoded) branch.
 
 ## Local Development
 

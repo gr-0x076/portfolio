@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Printer, X } from 'lucide-react';
+import { Download, Printer, X } from 'lucide-react';
 import { profile } from '../data/profile';
 import { ossContributions } from '../data/oss';
 import { flagshipProjects } from '../data/projects';
@@ -22,13 +22,20 @@ export default function CvModal({ open, onClose }) {
         <div className="cv-head">
           <div>
             <h2 style={{ fontSize: 24, fontWeight: 600 }}>{profile.name}</h2>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#94a3b8' }}>
-              {profile.location} · {profile.phone} · {profile.email}
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#98a0af' }}>
+              {profile.location} · {profile.email} · github.com/{profile.handle}
             </p>
           </div>
-          <div className="no-print" style={{ display: 'flex', gap: 8 }}>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => window.print()}>
-              <Printer size={13} /> Print / Save PDF
+          <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            <a
+              href={profile.resumePdf}
+              download="Mohith_GR_Resume.pdf"
+              className="btn btn-primary btn-sm"
+            >
+              <Download size={13} /> Download PDF
+            </a>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
+              <Printer size={13} /> Print
             </button>
             <button type="button" className="icon-close" onClick={onClose} aria-label="Close CV">
               <X size={16} />
@@ -49,7 +56,8 @@ export default function CvModal({ open, onClose }) {
               .map((o) => (
                 <li key={o.id}>
                   <strong>
-                    {o.repo} {o.prNumber} ({o.status})
+                    {o.repo} {o.prNumber} ({o.status}
+                    {o.milestone.includes('upcoming') ? ' · 0.15.1 upcoming' : ''})
                   </strong>{' '}
                   — {o.title}
                 </li>
@@ -58,7 +66,7 @@ export default function CvModal({ open, onClose }) {
         </div>
 
         <div className="cv-block">
-          <h3>Key Projects</h3>
+          <h3>Projects</h3>
           <ul>
             {flagshipProjects.map((p) => (
               <li key={p.id}>
@@ -79,9 +87,7 @@ export default function CvModal({ open, onClose }) {
 
         <div className="cv-block" style={{ marginBottom: 0 }}>
           <h3>Skills &amp; Achievements</h3>
-          <p>
-            {profile.skills.map((s) => `${s.group}: ${s.items.join(', ')}`).join(' | ')}
-          </p>
+          <p>{profile.skills.map((s) => `${s.group}: ${s.items.join(', ')}`).join(' | ')}</p>
           <p style={{ marginTop: 6 }}>
             SciPy v2.0.0rc1 release author list (Mohith GR (3) +) · 130+ LeetCode · JEE Main 2025: 96.46%ile (97%ile Maths) · Class XII Maths: 99/100 · NCC Certificate A (A Grade).
           </p>

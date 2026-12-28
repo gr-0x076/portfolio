@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Mail, Phone, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, FileText, Mail, Send } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export default function ContactSection({ onOpenCv, onOpenTerminal }) {
@@ -54,10 +54,6 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
                   {copied ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <div className="contact-direct-row">
-                <Phone size={15} />
-                <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
-              </div>
             </div>
 
             <div className="contact-socials">
@@ -88,14 +84,23 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
               >
                 Work Journal <ArrowUpRight size={13} />
               </a>
+              <a
+                href={profile.resumePdf}
+                download="Mohith_GR_Resume.pdf"
+                className="btn btn-primary btn-sm"
+                data-cursor="PDF"
+              >
+                <Download size={13} />
+                Resume PDF
+              </a>
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="btn btn-ghost btn-sm"
                 onClick={onOpenCv}
                 data-cursor="CV"
               >
                 <FileText size={13} />
-                Resume / CV
+                Preview CV
               </button>
             </div>
           </div>

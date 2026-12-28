@@ -5,18 +5,24 @@ export const ossContributions = [
     prNumber: '#26674',
     prUrl: 'https://github.com/scipy/scipy/pull/26674',
     notesUrl: 'https://github.com/gr-0x076/work-journal/blob/main/open-source/scipy/OSS-003-ndimage-filter-bounds.md',
-    subsystem: 'ndimage · C Macro (ni_support.h)',
+    subsystem: 'ndimage · NI_FILTER_GOTO (ni_support.h)',
     status: 'MERGED',
     date: 'Nov 13, 2026',
     milestone: 'SciPy v2.0.0rc1',
     title: 'Fix out-of-bounds filter offset in NI_FILTER_GOTO',
     summary:
-      'Fixed an out-of-bounds pointer offset condition inside the ndimage C iterator macro NI_FILTER_GOTO when the filter footprint exceeds input array dimensions, verified with regression tests.',
-    snippetTitle: 'ndimage/src/ni_support.h — Bounds Guard',
-    snippet: `- if (offset < 0 || offset >= size) { /* wrap missed oversized footprint */ }
-+ /* Guarded coordinate adjustment when footprint exceeds axis dimension
-+    preventing out-of-bounds reads across reflected / wrapped axes */
-// Regression test covers footprint.shape[i] > input.shape[i]`,
+      'Fixed an out-of-bounds offset condition inside the ndimage iterator macro NI_FILTER_GOTO (scipy/ndimage/src/ni_support.h) when the filter footprint exceeds input dimensions, with a regression test for gh-26663.',
+    snippetTitle: 'scipy/ndimage/src/ni_support.h (exact diff)',
+    snippet: `- if (_pp < b1) {
++ if (b2 < b1) {
+          _jj = _pp;
+- } else if (_pp > b2 && b2 >= b1) {
++ } else if (_pp < b1) {
++         _jj = _pp;
++ } else if (_pp > b2) {
+          _jj = _pp + b1 - b2;
+  } else {
+          _jj = b1;`,
   },
   {
     id: 'OSS-001',
@@ -30,14 +36,15 @@ export const ossContributions = [
     milestone: 'SciPy 2.0.0',
     title: 'Validate VI inverse-covariance matrix shape in pdist / cdist',
     summary:
-      'Added explicit VI matrix shape validation in _validate_mahalanobis_kwargs for pdist and cdist (metric="mahalanobis") to prevent C buffer over-reads and silent wrong distance outputs.',
-    snippetTitle: 'scipy/spatial/distance.py — Shape Validation',
-    snippet: `+ def _validate_mahalanobis_kwargs(X, m, n, **kwargs):
-+     VI = kwargs.get('VI')
-+     if VI is not None:
-+         VI = np.asarray(VI, order='c', dtype=np.float64)
-+         if VI.shape != (n, n):
-+             raise ValueError(f"VI must be square of shape ({n}, {n})")`,
+      'Added VI shape validation inside _validate_mahalanobis_kwargs for pdist and cdist (metric="mahalanobis") to prevent buffer over-reads and silent wrong outputs (gh-26526), with regression tests.',
+    snippetTitle: 'scipy/spatial/distance/_distance.py (exact diff)',
+    snippet: `  kwargs["VI"] = _convert_to_double(VI)
++ if kwargs["VI"].shape != (n, n):
++     raise ValueError(
++         f"The inverse covariance matrix VI must have shape ({n}, {n}); "
++         f"got {kwargs['VI'].shape}."
++     )
+  return kwargs`,
   },
   {
     id: 'OSS-002',
@@ -48,14 +55,14 @@ export const ossContributions = [
     subsystem: 'stats.gof · powerdiscrepancy',
     status: 'MERGED',
     date: 'Nov 16, 2026',
-    milestone: 'statsmodels 0.15.1',
-    title: 'Eliminate divide-by-zero NaNs on zero observed counts via xlogy',
+    milestone: 'statsmodels 0.15.1 (upcoming)',
+    title: 'Handle zero observed counts in powerdiscrepancy via xlogy',
     summary:
-      'Replaced raw log-ratio computation for zero observed counts in stats.gof.powerdiscrepancy with scipy.special.xlogy so G-test statistics stay numerically stable with zero warnings.',
-    snippetTitle: 'statsmodels/stats/gof.py — Numerical Stability',
-    snippet: `- stat = 2 * np.sum(f_obs * np.log(f_obs / f_exp))   # 0 * -inf => NaN
-+ from scipy.special import xlogy
-+ stat = 2 * np.sum(xlogy(f_obs, f_obs / f_exp))     # 0 * log(0) => 0.0`,
+      'Replaced raw log-ratio evaluation in stats.gof.powerdiscrepancy (lambd=0 / G-test) with scipy.special.xlogy so zero observed counts return valid statistics instead of NaNs and warnings (GH 10703).',
+    snippetTitle: 'statsmodels/stats/gof.py (exact diff)',
+    snippet: `  if a == 0:   # log likelihood ratio
+-     D_obs = 2*n * np.sum(o/(1.0*nt) * np.log(o/e), axis=axis)
++     D_obs = 2*n * np.sum(special.xlogy(o/(1.0*nt), o/e), axis=axis)`,
   },
   {
     id: 'OSS-005',
@@ -69,11 +76,19 @@ export const ossContributions = [
     milestone: 'SciPy Stats',
     title: 'Prevent overflow & underflow in stats.pmean via extrema scaling',
     summary:
-      'Factored out the extrema scale factor before raising observations to power p in generalized mean calculations, eliminating spurious intermediate float overflow and underflow.',
-    snippetTitle: 'scipy/stats/_stats_py.py — Extrema Scaling',
-    snippet: `scale = np.max(a) if p > 0 else np.min(a)
-scaled = a / scale
-result = scale * np.power(np.sum(w * np.power(scaled, p)), 1.0 / p)`,
+      'Factors out the extrema scale factor before raising values to power p in stats.pmean, preventing spurious intermediate overflow/underflow for large |p| or extreme input magnitudes (gh-26854).',
+    snippetTitle: 'scipy/stats/_stats_py.py (exact diff)',
+    snippet: `- return _xp_mean(a**float(p), axis=axis, weights=weights)**(1/p)
++ if p > 0:
++     c = xp.max(a, axis=axis)
++     c_keepdims = xp.max(a, axis=axis, keepdims=True)
++ else:
++     c = xp.min(a, axis=axis)
++     c_keepdims = xp.min(a, axis=axis, keepdims=True)
++ finite_nonzero = xp.isfinite(c_keepdims) & (c_keepdims != 0)
++ scale = xp.where(finite_nonzero, c_keepdims, xp.ones_like(c_keepdims))
++ scaled_a = a / scale
++ return c * (_xp_mean(scaled_a**float(p), axis=axis, weights=weights)**(1/p))`,
   },
   {
     id: 'OSS-004',
@@ -87,10 +102,17 @@ result = scale * np.power(np.sum(w * np.power(scaled, p)), 1.0 / p)`,
     milestone: 'seaborn Core',
     title: 'Fix silent coordinate substitution with duplicate index labels',
     summary:
-      'Resolved phantom point plotting in comp_data caused by pandas index alignment colliding across duplicate labels combined with missing values.',
-    snippetTitle: 'seaborn/_base.py — Index Alignment Integrity',
-    snippet: `// Before: duplicate index labels caused silent coordinate replacement
-// After: positional alignment preserves NaN masks and true coordinates`,
+      'Re-indexes comp_data, col, and converters to a temporary pd.RangeIndex before groupby conversion, then restores orig_index — preventing silent substitution when duplicate labels collide with NaNs.',
+    snippetTitle: 'seaborn/_base.py (exact diff excerpt)',
+    snippet: `+ orig_index = comp_data.index
++ comp_data.index = pd.RangeIndex(len(comp_data))
+  ...
++ col = self.plot_data[var].copy(deep=False)
++ col.index = pd.RangeIndex(len(col))
++ converters = self.converters[var].copy(deep=False)
++ converters.index = pd.RangeIndex(len(converters))
+  ...
++ comp_data.index = orig_index`,
   },
   {
     id: 'OSS-007',
@@ -98,16 +120,16 @@ result = scale * np.power(np.sum(w * np.power(scaled, p)), 1.0 / p)`,
     prNumber: '#747',
     prUrl: 'https://github.com/arviz-devs/preliz/pull/747',
     notesUrl: 'https://github.com/gr-0x076/work-journal/blob/main/open-source/preliz/OSS-007-match-moments-kurtosis-review.md',
-    subsystem: 'matching · Code Review',
+    subsystem: 'matching · Peer Review (author: M-Colley)',
     status: 'REVIEWED',
     date: 'Reviewed',
     milestone: 'Peer Review',
     title: 'Review standardized moments, excess kurtosis & zero-variance z_vals',
     summary:
-      'Reviewed upstream distribution matching logic for standardized moment definitions, excess kurtosis edge cases, and zero-variance handling in z_vals.',
-    snippetTitle: 'Review Focus — Moment Matching',
-    snippet: `// Flagged edge case: zero-variance arrays producing undefined z_vals
-// Verified excess kurtosis (-3) vs raw kurtosis convention consistency`,
+      'Code review on PR #747 (authored by M-Colley) checking standardized moment definitions, excess kurtosis consistency, and zero-variance edge cases in z_vals.',
+    snippetTitle: 'Review Notes — PR #747',
+    snippet: `// Authored by M-Colley · Reviewed by Mohith GR
+// Checked zero-variance handling in z_vals and excess kurtosis convention`,
   },
   {
     id: 'OSS-006',
@@ -118,12 +140,12 @@ result = scale * np.power(np.sum(w * np.power(scaled, p)), 1.0 / p)`,
     subsystem: 'distributions · MvNormal',
     status: 'CLOSED DRAFT',
     date: 'Draft WIP',
-    milestone: 'Prototype',
+    milestone: 'Unmerged Draft',
     title: 'PD-preserving covariance (cov) & precision (tau) interactive sliders',
     summary:
-      'Prototype draft PR exploring interactive positive-definite preserving covariance and precision sliders for MvNormal.plot_interactive (closed as draft WIP).',
-    snippetTitle: 'Concept — Positive-Definite Guarantee',
-    snippet: `// Parameterized Cholesky / correlation + variance sliders so interactive
-// edits always remain inside the SPD cone for multivariate normals`,
+      'Prototype draft PR exploring interactive positive-definite preserving covariance and precision sliders for MvNormal.plot_interactive (closed as unmerged draft WIP).',
+    snippetTitle: 'Prototype Concept — Closed Draft',
+    snippet: `// Explored SPD-preserving parameterization for interactive MvNormal sliders
+// Closed as draft WIP (not merged)`,
   },
 ];

@@ -130,11 +130,18 @@ function ProofGraphStepper({ pipeline }) {
   );
 }
 
-function CassavaBreakdown({ runs, perClass }) {
-  const [tab, setTab] = useState('runs');
+function CassavaBreakdown({ runs, perClass, plots }) {
+  const [tab, setTab] = useState('plots');
   return (
     <div className="sim-box">
       <div className="sim-controls">
+        <button
+          type="button"
+          className={`sim-state-btn ${tab === 'plots' ? 'is-current' : 'is-allowed'}`}
+          onClick={() => setTab('plots')}
+        >
+          Training Plots
+        </button>
         <button
           type="button"
           className={`sim-state-btn ${tab === 'runs' ? 'is-current' : 'is-allowed'}`}
@@ -147,11 +154,30 @@ function CassavaBreakdown({ runs, perClass }) {
           className={`sim-state-btn ${tab === 'classes' ? 'is-current' : 'is-allowed'}`}
           onClick={() => setTab('classes')}
         >
-          Per-Class Precision / Recall
+          Per-Class P / R
         </button>
       </div>
 
-      {tab === 'runs' ? (
+      {tab === 'plots' ? (
+        <div style={{ display: 'grid', gap: 14 }}>
+          <figure className="plot-figure">
+            <img
+              src={plots.curve}
+              alt="Cassava V1 vs V2 progressive resizing training curve from 256 to 384 pixels"
+              loading="lazy"
+            />
+            <figcaption>V1 vs V2 training curve — progressive resize 256 → 384 (bf16 AMP)</figcaption>
+          </figure>
+          <figure className="plot-figure">
+            <img
+              src={plots.cm}
+              alt="Cassava V2 test confusion matrix at 0.8950 accuracy and 0.8034 macro F1"
+              loading="lazy"
+            />
+            <figcaption>V2 local test confusion matrix — 89.50% acc, 0.8034 macro-F1 (n=3,210)</figcaption>
+          </figure>
+        </div>
+      ) : tab === 'runs' ? (
         <div>
           {runs.map((r, i) => (
             <div key={r.label} className="bar-row">
@@ -165,7 +191,7 @@ function CassavaBreakdown({ runs, perClass }) {
                   style={{ width: `${r.score}%` }}
                 />
               </div>
-              <div style={{ fontSize: 11, color: '#7f8796', marginTop: 3 }}>{r.note}</div>
+              <div style={{ fontSize: 11, color: '#98a0af', marginTop: 3 }}>{r.note}</div>
             </div>
           ))}
         </div>
@@ -185,13 +211,40 @@ function CassavaBreakdown({ runs, perClass }) {
               }}
             >
               <strong style={{ color: '#f3f4f6' }}>{c.cls}</strong>
-              <span style={{ color: '#7f8796' }}>n={c.support}</span>
+              <span style={{ color: '#98a0af' }}>n={c.support}</span>
               <span style={{ color: '#94a3b8' }}>V1: {c.v1}%</span>
               <span style={{ color: '#4ade80' }}>V2: {c.v2}%</span>
             </div>
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+function RecSysBenchmarks({ benchmarks }) {
+  return (
+    <div className="sim-box">
+      {benchmarks.map((b, i) => (
+        <div key={b.label} className="bar-row">
+          <div className="bar-top">
+            <span style={{ color: '#f3f4f6' }}>{b.label}</span>
+            <span style={{ color: i === 2 ? '#4ade80' : '#ff5a1f' }}>
+              MRR@20 {b.mrr.toFixed(4)} · R@20 {b.recall.toFixed(4)}
+            </span>
+          </div>
+          <div className="bar-track">
+            <div
+              className={`bar-fill ${i === 2 ? 'is-best' : ''}`}
+              style={{ width: `${b.width}%` }}
+            />
+          </div>
+          <div style={{ fontSize: 11, color: '#98a0af', marginTop: 3 }}>{b.note}</div>
+        </div>
+      ))}
+      <div className="sim-log" style={{ marginTop: 10 }}>
+        Chronological validation split (<strong>N = 24,968</strong>) · ItemCF decay=0.7 outperforms single-layer GRU4Rec in ultra-short sessions (77.84% ≤ 2 items).
+      </div>
     </div>
   );
 }
@@ -337,8 +390,15 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
 
         {project.interactiveType === 'cassava' && (
           <div className="drawer-section">
-            <div className="drawer-label">Interactive Benchmark Breakdown</div>
-            <CassavaBreakdown runs={project.runs} perClass={project.perClass} />
+            <div className="drawer-label">Real Training Plots &amp; Benchmarks</div>
+            <CassavaBreakdown runs={project.runs} perClass={project.perClass} plots={project.plots} />
+          </div>
+        )}
+
+        {project.interactiveType === 'recsys' && (
+          <div className="drawer-section">
+            <div className="drawer-label">Official Baseline Ladder (Chronological Split)</div>
+            <RecSysBenchmarks benchmarks={project.benchmarks} />
           </div>
         )}
 

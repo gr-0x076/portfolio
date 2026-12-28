@@ -43,7 +43,13 @@ export default function CommandPalette({
   };
 
   return (
-    <div className="cmdk-overlay" onClick={onClose}>
+    <div
+      className="cmdk-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      onClick={onClose}
+    >
       <div className="cmdk-dialog" onClick={(e) => e.stopPropagation()}>
         <Command label="Portfolio command palette">
           <div className="cmdk-input-wrap">
@@ -63,7 +69,7 @@ export default function CommandPalette({
               </Command.Item>
               <Command.Item onSelect={() => run(onOpenCv)}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <FileText size={14} /> Preview / Print Resume (CV)
+                  <FileText size={14} /> Preview Resume / Download PDF
                 </span>
                 <ArrowRight size={13} />
               </Command.Item>

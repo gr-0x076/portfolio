@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import ManifoldCanvas from './three/ManifoldCanvas';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import VelocityMarquee from './components/VelocityMarquee';
@@ -18,6 +17,17 @@ import TerminalDrawer from './components/TerminalDrawer';
 import CvModal from './components/CvModal';
 import CustomCursor from './components/CustomCursor';
 import ScrollRail from './components/ScrollRail';
+
+const ManifoldCanvas = lazy(() => import('./three/ManifoldCanvas'));
+
+function ManifoldFallback() {
+  return (
+    <div className="manifold-stage is-fallback" aria-hidden="true">
+      <div className="manifold-fallback-grid" />
+      <div className="manifold-vignette" />
+    </div>
+  );
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -127,16 +137,16 @@ export default function App() {
         clearProps: 'transform,opacity',
       });
 
+      // Keep text visible (no opacity: 0 trap for Ctrl+F or pre-scroll previews)
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
         gsap.from(el, {
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
+          y: 20,
+          duration: 0.65,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -201,7 +211,9 @@ export default function App() {
 
   return (
     <>
-      <ManifoldCanvas quality={quality} accentHex={accentHex} scrollRef={scrollStateRef} />
+      <Suspense fallback={<ManifoldFallback />}>
+        <ManifoldCanvas quality={quality} accentHex={accentHex} scrollRef={scrollStateRef} />
+      </Suspense>
       <div className="film-grain" aria-hidden="true" />
       <CustomCursor />
 

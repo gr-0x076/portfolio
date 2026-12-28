@@ -21,9 +21,10 @@ export default function AboutSection() {
           <div data-reveal>
             <p className="about-prose">
               I started by hand-coding my very first HTML/CSS portfolio in late 2025. A year later,
-              I&apos;m debugging C iterator macros inside <strong>SciPy</strong>, auditing citation
-              hallucinations with <strong>Playwright</strong>, designing guarded finite state
-              machines, and evaluating PyTorch vision models honestly against hidden test sets.
+              I&apos;m shipping merged bug fixes to <strong>SciPy</strong> and{' '}
+              <strong>statsmodels</strong>, building a solo 4,945-line <strong>Flask</strong> exam
+              portal and a <strong>Java POSIX shell</strong>, and evaluating PyTorch vision and
+              recommender pipelines honestly against held-out splits.
             </p>
             <p className="about-prose" style={{ marginTop: 16 }}>
               Outside pure engineering, I enjoy visual editing and design craft — which is why I

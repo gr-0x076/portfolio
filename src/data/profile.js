@@ -7,28 +7,27 @@ export const profile = {
   headlineBottom: 'GR',
   serifTag: 'systems, open source & applied ml',
   summary:
-    'Second-year CS & Data Science undergraduate at Scaler School of Technology and IIT Madras. Credited in SciPy v2.0.0rc1 and statsmodels — shipping backend systems, POSIX tooling, and evaluated ML pipelines.',
+    'Second-year Computer Science and Data Science undergraduate at Scaler School of Technology and IIT Madras. Open-source contributor to SciPy (credited in v2.0.0rc1 author list, first-time contributor) and statsmodels. Builds backend web applications in Python/Flask/SQLAlchemy, POSIX systems tooling in Java, and evaluated ML pipelines. Seeking paid Software Engineering / Backend Engineering internships (Remote alongside college, or Bengaluru full-time).',
   location: 'Bengaluru, India',
   timezone: 'IST (UTC+5:30)',
   availability: 'OPEN FOR PAID SWE / BACKEND INTERNSHIPS',
   availabilityDetail: 'Remote alongside college, or Bengaluru full-time',
   email: 'grmohith06@gmail.com',
-  phone: '+91 94812 56254',
   portrait: `${import.meta.env.BASE_URL}images/mohith.webp`,
   portraitFallback: `${import.meta.env.BASE_URL}images/mohith.jpg`,
+  resumePdf: `${import.meta.env.BASE_URL}Mohith_GR_Resume.pdf`,
   links: {
     github: 'https://github.com/gr-0x076',
     linkedin: 'https://www.linkedin.com/in/mohith-gr-b25a6a34b/',
     workJournal: 'https://github.com/gr-0x076/work-journal',
     ossJournal: 'https://github.com/gr-0x076/work-journal/tree/main/open-source',
-    telegram: 'https://t.me/mohithgr',
     archiveV1: 'https://github.com/gr-0x076/portfolio/tree/archive/v1-handcoded',
   },
   heroStats: [
     { value: '03', label: 'Merged Upstream PRs', detail: 'SciPy (2) · statsmodels (1)' },
     { value: '0.8875', label: 'Kaggle Private LB', detail: 'Cassava ConvNeXt-Tiny (+0.33 jump)' },
     { value: '4,945', label: 'LOC Full-Stack Portal', detail: '43 routes · 10 ORM models' },
-    { value: '934', label: 'LOC Java POSIX Shell', detail: 'Pipes, jobs, LCP tab complete' },
+    { value: '934', label: 'LOC Java POSIX Shell', detail: 'Pipes, jobs, LCP completion' },
   ],
   marqueeItems: [
     'SCIPY v2.0.0rc1',
@@ -36,11 +35,11 @@ export const profile = {
     'MAHALANOBIS VI VALIDATION',
     'STATSMODELS xlogy STABILITY',
     'CONVNEXT-TINY · 0.8875 LB',
-    'PROOFGRAPH AUDITOR',
-    'SHA-256 DEDUP FSM',
+    'EXAM PORTAL · 4,945 LOC',
     'POSIX SHELL · JAVA 17',
     'ITEMCF MRR@20 · 0.1440',
     'CONTEXTMESH MULTIMODAL RAG',
+    'SPACESHIP TITANIC · 0.8179 CV',
   ],
   education: [
     {
@@ -68,15 +67,15 @@ export const profile = {
     },
     {
       group: 'Backend & Web',
-      items: ['FastAPI', 'Flask', 'Node.js / Express', 'SQLAlchemy', 'Socket.IO', 'React', 'OpenAPI 3.0', 'MongoDB / SQLite'],
+      items: ['Flask', 'SQLAlchemy', 'Flask-Login', 'REST APIs', 'OpenAPI 3.0', 'SQLite', 'Jinja2', 'Bootstrap 5', 'Streamlit'],
     },
     {
-      group: 'ML & Numerical',
-      items: ['PyTorch', 'SciPy', 'NumPy', 'Pandas', 'Scikit-learn', 'CatBoost / LightGBM / XGBoost', 'ChromaDB', 'RAG / Eval'],
+      group: 'Data & ML',
+      items: ['NumPy', 'Pandas', 'SciPy', 'Scikit-learn', 'PyTorch', 'CatBoost', 'LightGBM', 'XGBoost', 'NLTK', 'RAG'],
     },
     {
-      group: 'Systems & Testing',
-      items: ['Linux', 'Git / GitHub', 'pytest', 'Playwright', 'Postman', 'NetworkX', 'C Macro Debugging'],
+      group: 'Tools & Testing',
+      items: ['Linux', 'Git', 'GitHub', 'pytest', 'Postman'],
     },
   ],
   achievements: [
@@ -88,7 +87,7 @@ export const profile = {
     {
       title: '130+ LeetCode Problems',
       meta: 'DSA & Algorithms',
-      detail: 'Consistent algorithmic problem solving covering trees, graphs, dynamic programming, and greedy patterns.',
+      detail: 'Consistent algorithmic problem solving across arrays, trees, graphs, and dynamic programming.',
     },
     {
       title: 'JEE Main 2025 — 96.46%ile',
@@ -98,7 +97,7 @@ export const profile = {
     {
       title: 'NCC Certificate A — A Grade',
       meta: '4 Karnataka Battalion',
-      detail: 'Leadership, discipline, and teamwork training under Karnataka and Goa Directorate.',
+      detail: 'Leadership and discipline training under Karnataka and Goa Directorate.',
     },
   ],
   journey: [
@@ -110,17 +109,17 @@ export const profile = {
     {
       period: 'JUN 2026',
       title: 'Built a POSIX Shell in Java',
-      detail: '69 commits implementing pipelines, redirections, background job reaping, and LCP tab completion.',
+      detail: '69 commits implementing built-ins, pipelines, redirections, background job reaping, and LCP tab completion.',
     },
     {
       period: 'OCT 2026',
-      title: 'First Merged SciPy PR & Multimodal RAG',
-      detail: 'Shipped Mahalanobis VI validation (#26540) to SciPy 2.0.0 and built ContextMesh & Pulse Incident Engine.',
+      title: 'First Merged SciPy PR & ContextMesh',
+      detail: 'Shipped Mahalanobis VI validation (#26540) to SciPy 2.0.0 and built the ContextMesh multimodal RAG pipeline.',
     },
     {
       period: 'NOV 2026',
-      title: 'C Macro Fix, statsmodels & ProofGraph',
-      detail: 'Merged SciPy ndimage #26674, statsmodels #10704, plus built IncidentLens and ProofGraph.',
+      title: 'NI_FILTER_GOTO Fix & statsmodels PR',
+      detail: 'Merged SciPy ndimage #26674 and statsmodels #10704 (0.15.1 upcoming), with open PRs in SciPy and seaborn.',
     },
     {
       period: 'DEC 2026',

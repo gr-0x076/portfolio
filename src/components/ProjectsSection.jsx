@@ -25,12 +25,12 @@ export default function ProjectsSection({ onSelectProject, onAccentHover }) {
           <div>
             <div className="section-kicker">02 / Selected Systems</div>
             <h2 className="section-title">
-              Six builds, <em>inspectable architecture</em>
+              Six builds, <em>solo &amp; inspectable</em>
             </h2>
           </div>
           <p className="section-note">
-            Click any system to open its architecture dossier with interactive demos — including a
-            playable Pulse FSM, Cassava score breakdown, and retrieval weight sandbox.
+            Ranked by hands-on ownership — click any system for real training plots, benchmark
+            ladders, RBAC invariants, or the playable Pulse FSM.
           </p>
         </header>
 
@@ -50,54 +50,51 @@ export default function ProjectsSection({ onSelectProject, onAccentHover }) {
         </div>
 
         <div className="projects-grid">
-          {filtered.map((project, idx) => {
-            const isFeatured = category === 'All' && idx === 0;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                className={`project-card ${isFeatured ? 'is-featured' : ''}`}
-                style={{ '--card-accent': project.accent }}
-                onPointerMove={handleCardMove}
-                onMouseEnter={() => onAccentHover(project.accent)}
-                onMouseLeave={() => onAccentHover('#ff5a1f')}
-                onClick={() => onSelectProject(project)}
-                data-cursor="INSPECT"
-                data-reveal
-              >
-                <div>
-                  <div className="project-card-top">
-                    <span className="project-index">
-                      {project.index} / {project.year}
-                    </span>
-                    <span className="project-cat">{project.category}</span>
-                  </div>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-subtitle">{project.subtitle}</p>
-                  <p className="project-summary">{project.summary}</p>
+          {filtered.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              className="project-card"
+              style={{ '--card-accent': project.accent }}
+              onPointerMove={handleCardMove}
+              onMouseEnter={() => onAccentHover(project.accent)}
+              onMouseLeave={() => onAccentHover('#ff5a1f')}
+              onClick={() => onSelectProject(project)}
+              data-cursor="INSPECT"
+              data-reveal
+            >
+              <div>
+                <div className="project-card-top">
+                  <span className="project-index">
+                    {project.index} / {project.year}
+                  </span>
+                  <span className="project-cat">{project.category}</span>
+                </div>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-subtitle">{project.subtitle}</p>
+                <p className="project-summary">{project.summary}</p>
+              </div>
+
+              <div>
+                <div className="project-metrics">
+                  {project.metrics.map((m) => (
+                    <div key={m.label}>
+                      <div className="project-metric-val">{m.value}</div>
+                      <div className="project-metric-lbl">{m.label}</div>
+                    </div>
+                  ))}
                 </div>
 
-                <div>
-                  <div className="project-metrics">
-                    {project.metrics.map((m) => (
-                      <div key={m.label}>
-                        <div className="project-metric-val">{m.value}</div>
-                        <div className="project-metric-lbl">{m.label}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="project-footer">
-                    <span className="project-stack-line">{project.stack.slice(0, 4).join(' · ')}</span>
-                    <span className="project-cta">
-                      Inspect
-                      <ArrowUpRight size={14} />
-                    </span>
-                  </div>
+                <div className="project-footer">
+                  <span className="project-stack-line">{project.stack.slice(0, 4).join(' · ')}</span>
+                  <span className="project-cta">
+                    Inspect
+                    <ArrowUpRight size={14} />
+                  </span>
                 </div>
-              </button>
-            );
-          })}
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </section>
