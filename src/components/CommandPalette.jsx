@@ -6,8 +6,10 @@ import {
   ExternalLink,
   FileText,
   GitPullRequest,
+  Moon,
   Search,
   Sparkles,
+  Sun,
   Terminal,
 } from 'lucide-react';
 import { flagshipProjects } from '../data/projects';
@@ -16,6 +18,8 @@ import { profile } from '../data/profile';
 
 export default function CommandPalette({
   open,
+  theme,
+  onToggleTheme,
   onClose,
   onJump,
   onSelectProject,
@@ -53,7 +57,7 @@ export default function CommandPalette({
       <div className="cmdk-dialog" onClick={(e) => e.stopPropagation()}>
         <Command label="Portfolio command palette">
           <div className="cmdk-input-wrap">
-            <Search size={16} color="#7f8796" />
+            <Search size={16} color="var(--ink-faint)" />
             <Command.Input placeholder="Jump to project, PR, section, or action..." autoFocus />
           </div>
 
@@ -66,6 +70,13 @@ export default function CommandPalette({
                   <Terminal size={14} /> Boot Interactive POSIX Shell
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>`</span>
+              </Command.Item>
+              <Command.Item onSelect={() => run(onToggleTheme)}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+                  Switch to {theme === 'dark' ? 'Daylight Paper' : 'Obsidian Dark'} Theme
+                </span>
+                <ArrowRight size={13} />
               </Command.Item>
               <Command.Item onSelect={() => run(onOpenCv)}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>

@@ -1,26 +1,81 @@
-:root {
-  /* Palette — Editorial Obsidian + Signal Vermilion */
-  --bg: #060709;
-  --bg-elev: #0c0e13;
-  --bg-card: rgba(13, 16, 22, 0.72);
-  --bg-card-hover: rgba(18, 22, 30, 0.88);
-  --bg-glass: rgba(8, 10, 14, 0.78);
+/* =========================================================
+   MOHITH GR — DESIGN TOKENS
+   Theme A (dark): Obsidian + Signal Vermilion (Refined)
+   Theme B (light): Architectural Daylight Paper
+   Every WCAG AA text color >= 4.5:1 on both base & card surfaces.
+   ========================================================= */
 
-  --ink: #f3f4f6;
-  --ink-dim: #c1c7d2;
-  --ink-muted: #98a0af;
-  --ink-faint: #6c7485;
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-  --line: rgba(255, 255, 255, 0.085);
+  --bg: #07080B;
+  --bg-elev: #0D0F14;
+  --bg-card: rgba(14, 17, 24, 0.76);
+  --bg-card-hover: rgba(18, 22, 30, 0.90);
+  --bg-surface-soft: rgba(10, 12, 17, 0.70);
+  --bg-surface-alt: rgba(10, 12, 17, 0.56);
+  --bg-code: #050608;
+  --bg-code-head: rgba(255, 255, 255, 0.03);
+  --bg-nav-scrolled: rgba(7, 8, 11, 0.80);
+  --bg-nav-pill: rgba(13, 15, 20, 0.68);
+  --bg-overlay: rgba(3, 4, 6, 0.74);
+  --bg-drawer: #090B10;
+  --bg-modal: #0C0E14;
+  --bg-input: rgba(5, 6, 8, 0.86);
+  --bg-term: #050608;
+  --bg-marquee: rgba(11, 13, 18, 0.72);
+  --bg-mobile-drawer: rgba(7, 8, 11, 0.97);
+  --bg-hover-subtle: rgba(255, 255, 255, 0.04);
+  --bg-hover-row: rgba(255, 255, 255, 0.03);
+  --bg-chip: rgba(255, 255, 255, 0.045);
+
+  --ink: #F2F1EC;
+  --ink-dim: #C4C8D0;
+  --ink-muted: #A1A8B6;
+  --ink-faint: #828B9C; /* 5.28:1 on #12161E card hover */
+  --ink-on-primary: #07080B;
+  --serif-ink: #F5E6DC;
+
+  --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
 
-  --accent: #ff5a1f;
+  --accent: #FF5A1F;
   --accent-soft: rgba(255, 90, 31, 0.14);
-  --merged: #22c55e;
-  --merged-soft: rgba(34, 197, 94, 0.12);
-  --review: #f59e0b;
-  --review-soft: rgba(245, 158, 11, 0.12);
-  --muted-badge: #94a3b8;
+  --accent-border: rgba(255, 90, 31, 0.40);
+  --accent-glow: rgba(255, 90, 31, 0.12);
+
+  /* Semantic PR statuses only — muted so hero stays calm */
+  --merged: #3CB371;
+  --merged-ink: #6CD39A;
+  --merged-soft: rgba(60, 179, 113, 0.12);
+  --merged-border: rgba(60, 179, 113, 0.34);
+
+  --review: #D9A043;
+  --review-ink: #EBC06F;
+  --review-soft: rgba(217, 160, 67, 0.12);
+  --review-border: rgba(217, 160, 67, 0.34);
+
+  --neutral-ink: #CBD5E1;
+  --neutral-soft: rgba(148, 163, 184, 0.11);
+  --neutral-border: rgba(148, 163, 184, 0.25);
+
+  --grain-opacity: 0.04;
+  --grain-blend: overlay;
+  --vignette-top: rgba(7, 8, 11, 0.56);
+  --vignette-mid: rgba(7, 8, 11, 0.10);
+  --vignette-low: rgba(7, 8, 11, 0.46);
+  --vignette-end: rgba(7, 8, 11, 0.94);
+  --stage-glow-a: rgba(255, 90, 31, 0.06);
+  --stage-glow-b: rgba(148, 163, 184, 0.05);
+  --grid-line: rgba(255, 255, 255, 0.045);
+
+  --shadow-card: 0 28px 72px rgba(0, 0, 0, 0.52);
+  --shadow-modal: 0 36px 100px rgba(0, 0, 0, 0.78);
+
+  --plot-frame-bg: #F6F3EC;
+  --plot-frame-border: rgba(255, 255, 255, 0.14);
 
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -37,4 +92,75 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #F6F3EC;
+  --bg-elev: #ECE7DC;
+  --bg-card: rgba(255, 253, 249, 0.84);
+  --bg-card-hover: rgba(255, 254, 251, 0.96);
+  --bg-surface-soft: rgba(240, 235, 224, 0.72);
+  --bg-surface-alt: rgba(255, 253, 249, 0.74);
+  --bg-code: #ECE7DC;
+  --bg-code-head: rgba(23, 24, 28, 0.045);
+  --bg-nav-scrolled: rgba(246, 243, 236, 0.86);
+  --bg-nav-pill: rgba(255, 253, 249, 0.78);
+  --bg-overlay: rgba(23, 24, 28, 0.38);
+  --bg-drawer: #F6F3EC;
+  --bg-modal: #FAF7F1;
+  --bg-input: #FFFFFF;
+  --bg-term: #121418;
+  --bg-marquee: rgba(236, 231, 220, 0.78);
+  --bg-mobile-drawer: rgba(246, 243, 236, 0.98);
+  --bg-hover-subtle: rgba(23, 24, 28, 0.05);
+  --bg-hover-row: rgba(23, 24, 28, 0.035);
+  --bg-chip: rgba(23, 24, 28, 0.048);
+
+  --ink: #17181C; /* 16.01:1 on #F6F3EC */
+  --ink-dim: #3D414A;
+  --ink-muted: #4E535D;
+  --ink-faint: #5D616B; /* 5.59:1 on #F6F3EC */
+  --ink-on-primary: #FAF7F1;
+  --serif-ink: #C23B12;
+
+  --line: rgba(23, 24, 28, 0.11);
+  --line-strong: rgba(23, 24, 28, 0.22);
+  --scrollbar-thumb: rgba(23, 24, 28, 0.24);
+
+  --accent: #C23B12; /* 4.82:1 burnt terracotta */
+  --accent-soft: rgba(194, 59, 18, 0.10);
+  --accent-border: rgba(194, 59, 18, 0.38);
+  --accent-glow: rgba(194, 59, 18, 0.08);
+
+  --merged: #1E7A4C;
+  --merged-ink: #18643E;
+  --merged-soft: rgba(30, 122, 76, 0.10);
+  --merged-border: rgba(30, 122, 76, 0.30);
+
+  --review: #A46A0B;
+  --review-ink: #845408;
+  --review-soft: rgba(164, 106, 11, 0.10);
+  --review-border: rgba(164, 106, 11, 0.30);
+
+  --neutral-ink: #3D414A;
+  --neutral-soft: rgba(23, 24, 28, 0.06);
+  --neutral-border: rgba(23, 24, 28, 0.16);
+
+  --grain-opacity: 0.032;
+  --grain-blend: multiply;
+  --vignette-top: rgba(246, 243, 236, 0.48);
+  --vignette-mid: rgba(246, 243, 236, 0.06);
+  --vignette-low: rgba(246, 243, 236, 0.42);
+  --vignette-end: rgba(246, 243, 236, 0.90);
+  --stage-glow-a: rgba(194, 59, 18, 0.055);
+  --stage-glow-b: rgba(23, 24, 28, 0.035);
+  --grid-line: rgba(23, 24, 28, 0.06);
+
+  --shadow-card: 0 22px 54px rgba(23, 24, 28, 0.11);
+  --shadow-modal: 0 32px 84px rgba(23, 24, 28, 0.22);
+
+  --plot-frame-bg: #FFFFFF;
+  --plot-frame-border: rgba(23, 24, 28, 0.12);
 }

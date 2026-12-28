@@ -33,6 +33,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 const QUALITY_ORDER = ['high', 'lite', 'off'];
 const SECTION_IDS = ['hero', 'oss', 'systems', 'lab', 'about', 'contact'];
+const THEME_ACCENTS = { dark: '#FF5A1F', light: '#C23B12' };
+
+function detectInitialTheme() {
+  if (typeof window === 'undefined') return 'dark';
+  const attr = document.documentElement.dataset.theme;
+  if (attr === 'light' || attr === 'dark') return attr;
+  try {
+    const saved = window.localStorage.getItem('mg-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
 
 function detectInitialQuality() {
   if (typeof window === 'undefined') return 'lite';
@@ -44,8 +58,9 @@ function detectInitialQuality() {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(detectInitialTheme);
   const [quality, setQuality] = useState(detectInitialQuality);
-  const [accentHex, setAccentHex] = useState('#ff5a1f');
+  const [accentHex, setAccentHex] = useState(() => THEME_ACCENTS[detectInitialTheme()]);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('hero');
@@ -58,6 +73,22 @@ export default function App() {
   const lenisRef = useRef(null);
   const scrollStateRef = useRef({ progress: 0, velocity: 0 });
   const anyModalOpen = Boolean(selectedProject || paletteOpen || terminalOpen || cvOpen);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F3EC' : '#07080B');
+    setAccentHex(THEME_ACCENTS[theme]);
+    try {
+      window.localStorage.setItem('mg-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   // Sync Lenis smooth scroll with GSAP ScrollTrigger & WebGL manifold uniforms
   useEffect(() => {
@@ -212,7 +243,12 @@ export default function App() {
   return (
     <>
       <Suspense fallback={<ManifoldFallback />}>
-        <ManifoldCanvas quality={quality} accentHex={accentHex} scrollRef={scrollStateRef} />
+        <ManifoldCanvas
+          quality={quality}
+          theme={theme}
+          accentHex={accentHex}
+          scrollRef={scrollStateRef}
+        />
       </Suspense>
       <div className="film-grain" aria-hidden="true" />
       <CustomCursor />
@@ -221,6 +257,8 @@ export default function App() {
         <Navbar
           scrolled={scrolled}
           activeSection={activeSection}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
           quality={quality}
           onCycleQuality={handleCycleQuality}
           onOpenPalette={() => setPaletteOpen(true)}
@@ -237,8 +275,12 @@ export default function App() {
             onOpenTerminal={() => setTerminalOpen(true)}
           />
           <VelocityMarquee />
-          <OssLedger onAccentHover={setAccentHex} />
-          <ProjectsSection onSelectProject={setSelectedProject} onAccentHover={setAccentHex} />
+          <OssLedger theme={theme} onAccentHover={setAccentHex} />
+          <ProjectsSection
+            theme={theme}
+            onSelectProject={setSelectedProject}
+            onAccentHover={setAccentHex}
+          />
           <LabArchive />
           <AboutSection />
           <ContactSection onOpenCv={() => setCvOpen(true)} onOpenTerminal={() => setTerminalOpen(true)} />
@@ -253,6 +295,8 @@ export default function App() {
 
       <CommandPalette
         open={paletteOpen}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onClose={() => setPaletteOpen(false)}
         onJump={handleJump}
         onSelectProject={setSelectedProject}
@@ -267,6 +311,7 @@ export default function App() {
         onSelectProject={setSelectedProject}
         onOpenCv={() => setCvOpen(true)}
         onSetQuality={setQuality}
+        onSetTheme={setTheme}
       />
 
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />

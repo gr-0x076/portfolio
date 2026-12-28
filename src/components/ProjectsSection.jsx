@@ -4,8 +4,9 @@ import { flagshipProjects } from '../data/projects';
 
 const CATEGORIES = ['All', 'AI & RAG', 'Systems & Backend', 'ML & Vision'];
 
-export default function ProjectsSection({ onSelectProject, onAccentHover }) {
+export default function ProjectsSection({ theme = 'dark', onSelectProject, onAccentHover }) {
   const [category, setCategory] = useState('All');
+  const defaultAccent = theme === 'light' ? '#C23B12' : '#FF5A1F';
 
   const filtered = useMemo(() => {
     if (category === 'All') return flagshipProjects;
@@ -50,51 +51,54 @@ export default function ProjectsSection({ onSelectProject, onAccentHover }) {
         </div>
 
         <div className="projects-grid">
-          {filtered.map((project) => (
-            <button
-              key={project.id}
-              type="button"
-              className="project-card"
-              style={{ '--card-accent': project.accent }}
-              onPointerMove={handleCardMove}
-              onMouseEnter={() => onAccentHover(project.accent)}
-              onMouseLeave={() => onAccentHover('#ff5a1f')}
-              onClick={() => onSelectProject(project)}
-              data-cursor="INSPECT"
-              data-reveal
-            >
-              <div>
-                <div className="project-card-top">
-                  <span className="project-index">
-                    {project.index} / {project.year}
-                  </span>
-                  <span className="project-cat">{project.category}</span>
-                </div>
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-subtitle">{project.subtitle}</p>
-                <p className="project-summary">{project.summary}</p>
-              </div>
-
-              <div>
-                <div className="project-metrics">
-                  {project.metrics.map((m) => (
-                    <div key={m.label}>
-                      <div className="project-metric-val">{m.value}</div>
-                      <div className="project-metric-lbl">{m.label}</div>
-                    </div>
-                  ))}
+          {filtered.map((project) => {
+            const cardAccent = theme === 'light' && project.accentLight ? project.accentLight : project.accent;
+            return (
+              <button
+                key={project.id}
+                type="button"
+                className="project-card"
+                style={{ '--card-accent': cardAccent }}
+                onPointerMove={handleCardMove}
+                onMouseEnter={() => onAccentHover(cardAccent)}
+                onMouseLeave={() => onAccentHover(defaultAccent)}
+                onClick={() => onSelectProject(project)}
+                data-cursor="INSPECT"
+                data-reveal
+              >
+                <div>
+                  <div className="project-card-top">
+                    <span className="project-index">
+                      {project.index} / {project.year}
+                    </span>
+                    <span className="project-cat">{project.category}</span>
+                  </div>
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-subtitle">{project.subtitle}</p>
+                  <p className="project-summary">{project.summary}</p>
                 </div>
 
-                <div className="project-footer">
-                  <span className="project-stack-line">{project.stack.slice(0, 4).join(' · ')}</span>
-                  <span className="project-cta">
-                    Inspect
-                    <ArrowUpRight size={14} />
-                  </span>
+                <div>
+                  <div className="project-metrics">
+                    {project.metrics.map((m) => (
+                      <div key={m.label}>
+                        <div className="project-metric-val">{m.value}</div>
+                        <div className="project-metric-lbl">{m.label}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="project-footer">
+                    <span className="project-stack-line">{project.stack.slice(0, 4).join(' · ')}</span>
+                    <span className="project-cta">
+                      Inspect
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

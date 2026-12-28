@@ -116,7 +116,8 @@ export default function Hero({ onExploreSystems, onOpenCv, onOpenTerminal }) {
               <div className="portrait-hud">
                 <div>
                   <div className="portrait-hud-name">{profile.name}</div>
-                  <div className="portrait-hud-sub">gr-0x076 · 2026</div>
+                  <div className="portrait-hud-sub portrait-sub-default">gr-0x076 · 2026</div>
+                  <div className="portrait-hud-sub portrait-sub-hover">BLR · 12.97°N 77.59°E</div>
                 </div>
                 <div className="portrait-hud-badge">SCIPY 2.0</div>
               </div>

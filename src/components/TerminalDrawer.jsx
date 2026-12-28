@@ -26,6 +26,8 @@ const COMMANDS = [
   'edu',
   'contact',
   'cv',
+  'theme dark',
+  'theme light',
   'shader high',
   'shader lite',
   'shader off',
@@ -45,8 +47,16 @@ function longestCommonPrefix(list) {
   return prefix;
 }
 
-export default function TerminalDrawer({ open, onClose, onSelectProject, onOpenCv, onSetQuality }) {
+export default function TerminalDrawer({
+  open,
+  onClose,
+  onSelectProject,
+  onOpenCv,
+  onSetQuality,
+  onSetTheme,
+}) {
   const [input, setInput] = useState('');
+  const [amberMode, setAmberMode] = useState(false);
   const [history, setHistory] = useState([]);
   const [histIdx, setHistIdx] = useState(-1);
   const [lines, setLines] = useState([
@@ -111,6 +121,7 @@ export default function TerminalDrawer({ open, onClose, onSelectProject, onOpenC
             'open <project-id>       — open interactive case-study drawer',
             'skills | edu | contact  — inspect verified profile sections',
             'cv                      — open printable resume modal',
+            'theme <dark|light>      — switch Obsidian / Daylight Paper theme',
             'shader <high|lite|off>  — switch WebGL Eigen-Manifold quality',
             'clear | exit            — clear output or close shell',
           ].join('\n'),
@@ -221,6 +232,15 @@ export default function TerminalDrawer({ open, onClose, onSelectProject, onOpenC
       onOpenCv();
       return;
     }
+    if (head === 'theme') {
+      if (arg === 'dark' || arg === 'light') {
+        onSetTheme(arg);
+        push([promptLine, { type: 'out', text: `Site theme set to ${arg === 'light' ? 'Daylight Paper' : 'Obsidian Dark'}.` }]);
+        return;
+      }
+      push([promptLine, { type: 'dim', text: 'Usage: theme <dark|light>' }]);
+      return;
+    }
     if (head === 'shader') {
       if (['high', 'lite', 'off'].includes(arg)) {
         onSetQuality(arg);
@@ -274,23 +294,33 @@ export default function TerminalDrawer({ open, onClose, onSelectProject, onOpenC
 
   return (
     <div className="terminal-overlay" role="dialog" aria-modal="true" aria-label="Interactive Shell" onClick={onClose}>
-      <div className="terminal-window" onClick={(e) => e.stopPropagation()}>
+      <div className={`terminal-window ${amberMode ? 'is-amber' : ''}`} onClick={(e) => e.stopPropagation()}>
         <div className="terminal-head">
           <div className="terminal-dots" aria-hidden="true">
             <span />
             <span />
             <span />
           </div>
-          <span>gr-0x076@portfolio — POSIX Shell (Tab LCP Completion)</span>
-          <button
-            type="button"
-            className="icon-close"
-            style={{ width: 26, height: 26 }}
-            onClick={onClose}
-            aria-label="Close terminal"
-          >
-            <X size={13} />
-          </button>
+          <span>gr-0x076@portfolio — POSIX Shell (Tab LCP)</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              className="contact-copy-btn"
+              style={{ padding: '2px 8px', fontSize: 10, color: '#cbd5e1', borderColor: 'rgba(255,255,255,0.2)' }}
+              onClick={() => setAmberMode((v) => !v)}
+            >
+              {amberMode ? 'CRT: AMBER' : 'CRT: STD'}
+            </button>
+            <button
+              type="button"
+              className="icon-close"
+              style={{ width: 26, height: 26, color: '#cbd5e1', borderColor: 'rgba(255,255,255,0.22)' }}
+              onClick={onClose}
+              aria-label="Close terminal"
+            >
+              <X size={13} />
+            </button>
+          </div>
         </div>
 
         <div ref={bodyRef} className="terminal-body" onClick={() => inputRef.current?.focus()}>

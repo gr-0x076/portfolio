@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#060709" />
+  <meta name="theme-color" content="#07080B" />
   <title>Mohith GR — Systems, Open-Source &amp; Applied ML Engineer</title>
   <meta
     name="description"
@@ -16,7 +16,31 @@
     content="SciPy v2.0.0rc1 &amp; statsmodels contributor. Solo 4,945-LOC Flask portal, Java POSIX shell, ContextMesh RAG, and 0.8875 Kaggle Private LB computer vision."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gr-0x076.github.io/portfolio/" />
+  <meta property="og:image" content="https://gr-0x076.github.io/portfolio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mohith GR — Systems, Open-Source &amp; Applied ML" />
+  <meta
+    name="twitter:description"
+    content="SciPy v2.0.0rc1 &amp; statsmodels contributor. Solo Flask portal, Java POSIX shell, and 0.8875 Kaggle Private LB computer vision."
+  />
+  <meta name="twitter:image" content="https://gr-0x076.github.io/portfolio/og-image.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mg-theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F3EC' : '#07080B');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

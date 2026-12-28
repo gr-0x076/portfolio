@@ -67,7 +67,7 @@ export default function CustomCursor() {
         className={`custom-cursor-ring ${visible ? 'is-visible' : ''} ${label ? 'is-active' : ''}`}
         aria-hidden="true"
       >
-        {label ? <span className="custom-cursor-label">{label}</span> : null}
+        {label ? <span className="custom-cursor-label">{label}</span> : <span className="custom-cursor-cross" />}
       </div>
     </>
   );

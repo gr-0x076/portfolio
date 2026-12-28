@@ -118,13 +118,13 @@ function ProofGraphStepper({ pipeline }) {
         ))}
       </div>
       <div className="sim-log">
-        <strong style={{ color: '#f3f4f6' }}>
+        <strong style={{ color: 'var(--ink)' }}>
           {current.name} ({current.tool})
         </strong>
         <br />
         {current.detail}
         <br />
-        <span style={{ color: '#ff5a1f' }}>&gt; {current.sample}</span>
+        <span style={{ color: 'var(--accent)' }}>&gt; {current.sample}</span>
       </div>
     </div>
   );
@@ -182,8 +182,8 @@ function CassavaBreakdown({ runs, perClass, plots }) {
           {runs.map((r, i) => (
             <div key={r.label} className="bar-row">
               <div className="bar-top">
-                <span style={{ color: '#f3f4f6' }}>{r.label}</span>
-                <span style={{ color: i >= 3 ? '#4ade80' : '#ff5a1f' }}>{r.tag}</span>
+                <span style={{ color: 'var(--ink)' }}>{r.label}</span>
+                <span style={{ color: i >= 3 ? 'var(--merged-ink)' : 'var(--accent)' }}>{r.tag}</span>
               </div>
               <div className="bar-track">
                 <div
@@ -191,7 +191,7 @@ function CassavaBreakdown({ runs, perClass, plots }) {
                   style={{ width: `${r.score}%` }}
                 />
               </div>
-              <div style={{ fontSize: 11, color: '#98a0af', marginTop: 3 }}>{r.note}</div>
+              <div style={{ fontSize: 11, color: 'var(--ink-faint)', marginTop: 3 }}>{r.note}</div>
             </div>
           ))}
         </div>
@@ -207,13 +207,13 @@ function CassavaBreakdown({ runs, perClass, plots }) {
                 fontFamily: 'var(--font-mono)',
                 fontSize: 11.5,
                 paddingBottom: 8,
-                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                borderBottom: '1px solid var(--line)',
               }}
             >
-              <strong style={{ color: '#f3f4f6' }}>{c.cls}</strong>
-              <span style={{ color: '#98a0af' }}>n={c.support}</span>
-              <span style={{ color: '#94a3b8' }}>V1: {c.v1}%</span>
-              <span style={{ color: '#4ade80' }}>V2: {c.v2}%</span>
+              <strong style={{ color: 'var(--ink)' }}>{c.cls}</strong>
+              <span style={{ color: 'var(--ink-faint)' }}>n={c.support}</span>
+              <span style={{ color: 'var(--ink-muted)' }}>V1: {c.v1}%</span>
+              <span style={{ color: 'var(--merged-ink)' }}>V2: {c.v2}%</span>
             </div>
           ))}
         </div>
@@ -228,8 +228,8 @@ function RecSysBenchmarks({ benchmarks }) {
       {benchmarks.map((b, i) => (
         <div key={b.label} className="bar-row">
           <div className="bar-top">
-            <span style={{ color: '#f3f4f6' }}>{b.label}</span>
-            <span style={{ color: i === 2 ? '#4ade80' : '#ff5a1f' }}>
+            <span style={{ color: 'var(--ink)' }}>{b.label}</span>
+            <span style={{ color: i === 2 ? 'var(--merged-ink)' : 'var(--accent)' }}>
               MRR@20 {b.mrr.toFixed(4)} · R@20 {b.recall.toFixed(4)}
             </span>
           </div>
@@ -239,7 +239,7 @@ function RecSysBenchmarks({ benchmarks }) {
               style={{ width: `${b.width}%` }}
             />
           </div>
-          <div style={{ fontSize: 11, color: '#98a0af', marginTop: 3 }}>{b.note}</div>
+          <div style={{ fontSize: 11, color: 'var(--ink-faint)', marginTop: 3 }}>{b.note}</div>
         </div>
       ))}
       <div className="sim-log" style={{ marginTop: 10 }}>
@@ -257,33 +257,33 @@ function ContextMeshSandbox() {
   return (
     <div className="sim-box">
       <div style={{ display: 'grid', gap: 14 }}>
-        <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#b4bac5' }}>
-          content_matches: <strong style={{ color: '#f3f4f6' }}>{contentMatches}</strong> × 1.0
+        <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-dim)' }}>
+          content_matches: <strong style={{ color: 'var(--ink)' }}>{contentMatches}</strong> × 1.0
           <input
             type="range"
             min="0"
             max="12"
             value={contentMatches}
             onChange={(e) => setContentMatches(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#ff5a1f', marginTop: 6 }}
+            style={{ width: '100%', accentColor: 'var(--accent)', marginTop: 6 }}
           />
         </label>
-        <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#b4bac5' }}>
-          entity_matches: <strong style={{ color: '#f3f4f6' }}>{entityMatches}</strong> × 2.5
+        <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-dim)' }}>
+          entity_matches: <strong style={{ color: 'var(--ink)' }}>{entityMatches}</strong> × 2.5
           <input
             type="range"
             min="0"
             max="8"
             value={entityMatches}
             onChange={(e) => setEntityMatches(Number(e.target.value))}
-            style={{ width: '100%', accentColor: '#ff5a1f', marginTop: 6 }}
+            style={{ width: '100%', accentColor: 'var(--accent)', marginTop: 6 }}
           />
         </label>
         <div className="sim-log">
           weighted_score = ({contentMatches} × 1.0) + ({entityMatches} × 2.5) ={' '}
-          <strong style={{ color: '#4ade80', fontSize: 14 }}>{score}</strong>
+          <strong style={{ color: 'var(--merged-ink)', fontSize: 14 }}>{score}</strong>
           <br />
-          <span style={{ color: '#7f8796' }}>
+          <span style={{ color: 'var(--ink-faint)' }}>
             Entity matches carry 2.5× weight so provenance chunks referencing exact entities outrank generic keyword hits.
           </span>
         </div>
@@ -331,7 +331,7 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
           {project.title}
         </h2>
         <p className="drawer-sub">{project.subtitle}</p>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#7f8796', marginTop: 10 }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-faint)', marginTop: 10 }}>
           {project.role} · {project.event}
         </p>
 
@@ -371,7 +371,7 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
 
         <div className="drawer-section">
           <div className="drawer-label">The Problem</div>
-          <p style={{ color: '#b4bac5', fontSize: 15, lineHeight: 1.65 }}>{project.problem}</p>
+          <p style={{ color: 'var(--ink-dim)', fontSize: 15, lineHeight: 1.65 }}>{project.problem}</p>
         </div>
 
         {project.interactiveType === 'pulse' && (
@@ -415,8 +415,8 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
             <div className="sim-box" style={{ display: 'grid', gap: 10 }}>
               {project.commands.map((c) => (
                 <div key={c.cmd} className="sim-log">
-                  <div style={{ color: '#ff5a1f' }}>$ {c.cmd}</div>
-                  <div style={{ color: '#7f8796', marginTop: 2 }}>{c.desc}</div>
+                  <div style={{ color: 'var(--accent)' }}>$ {c.cmd}</div>
+                  <div style={{ color: 'var(--ink-faint)', marginTop: 2 }}>{c.desc}</div>
                 </div>
               ))}
             </div>
@@ -429,8 +429,8 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
             <div className="sim-box" style={{ display: 'grid', gap: 12 }}>
               {project.rbacMatrix.map((row) => (
                 <div key={row.role} className="sim-log">
-                  <strong style={{ color: '#f3f4f6' }}>{row.role}</strong>
-                  <div style={{ color: '#94a3b8', marginTop: 4 }}>{row.perms.join(' · ')}</div>
+                  <strong style={{ color: 'var(--ink)' }}>{row.role}</strong>
+                  <div style={{ color: 'var(--ink-muted)', marginTop: 4 }}>{row.perms.join(' · ')}</div>
                 </div>
               ))}
             </div>
@@ -448,7 +448,7 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
 
         <div className="drawer-section">
           <div className="drawer-label">Tradeoffs &amp; Honest Notes</div>
-          <p style={{ color: '#b4bac5', fontSize: 14.5, lineHeight: 1.65 }}>{project.tradeoff}</p>
+          <p style={{ color: 'var(--ink-dim)', fontSize: 14.5, lineHeight: 1.65 }}>{project.tradeoff}</p>
         </div>
 
         <div className="drawer-section">

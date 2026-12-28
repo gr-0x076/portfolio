@@ -22,7 +22,7 @@ export default function CvModal({ open, onClose }) {
         <div className="cv-head">
           <div>
             <h2 style={{ fontSize: 24, fontWeight: 600 }}>{profile.name}</h2>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#98a0af' }}>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-muted)' }}>
               {profile.location} · {profile.email} · github.com/{profile.handle}
             </p>
           </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Command, Menu, Sparkles, Terminal, X } from 'lucide-react';
+import { Command, Menu, Moon, Sparkles, Sun, Terminal, X } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const NAV_ITEMS = [
@@ -13,6 +13,8 @@ const NAV_ITEMS = [
 export default function Navbar({
   scrolled,
   activeSection,
+  theme,
+  onToggleTheme,
   quality,
   onCycleQuality,
   onOpenPalette,
@@ -61,6 +63,17 @@ export default function Navbar({
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              className="nav-pill nav-icon-pill"
+              onClick={onToggleTheme}
+              title={theme === 'dark' ? 'Switch to Daylight Paper theme' : 'Switch to Obsidian Dark theme'}
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              data-cursor={theme === 'dark' ? 'PAPER' : 'DARK'}
+            >
+              {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+            </button>
+
             <button
               type="button"
               className="nav-pill nav-desktop-only"
@@ -146,6 +159,10 @@ export default function Navbar({
             >
               <Command size={12} />
               Command Menu
+            </button>
+            <button type="button" className="nav-pill" onClick={onToggleTheme}>
+              {theme === 'dark' ? <Sun size={12} /> : <Moon size={12} />}
+              {theme === 'dark' ? 'Daylight Paper' : 'Obsidian Dark'}
             </button>
             <button type="button" className="nav-pill" onClick={onCycleQuality}>
               <Sparkles size={12} />

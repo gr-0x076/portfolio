@@ -8,7 +8,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'Solo ML Engineering',
     event: 'Kaggle Code Competition · 21,397 Images',
-    accent: '#f59e0b',
+    accent: '#6DB37F',
+    accentLight: '#2E7241',
     summary:
       'Diagnosed a stale-checkpoint bug and metric-loss mismatch, jumping from 0.56 V1 LB to 0.8875 Kaggle Private LB (89.50% local w/ 4× TTA).',
     metrics: [
@@ -58,7 +59,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'Solo Full-Stack Build',
     event: 'IIT Madras MAD-1 · Private Academic Repo',
-    accent: '#a3a8b8',
+    accent: '#7C93B8',
+    accentLight: '#36507A',
     summary:
       '4,945-line Flask portal with 43 routes across 4 blueprints, 10 normalized SQLAlchemy ORM models, OpenAPI 3.0.3 spec, 3-role RBAC, and strict server invariants.',
     metrics: [
@@ -94,7 +96,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'Solo Systems Project',
     event: '69 Commits · 934-line Main.java',
-    accent: '#e5e7eb',
+    accent: '#D6C7A9',
+    accentLight: '#6E5B3A',
     summary:
       'POSIX-style shell supporting built-ins, multi-stage pipelines, stdout/stderr redirections, background job reaping, quoting, and longest-common-prefix tab completion.',
     metrics: [
@@ -132,7 +135,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'End-to-End Pipeline Author',
     event: 'Oct 2026 · Pytest Verified',
-    accent: '#ff5a1f',
+    accent: '#FF5A1F',
+    accentLight: '#C23B12',
     summary:
       'Unifies PDFs, images, audio, and video under one provenance-preserving Evidence dataclass with weighted content/entity overlap retrieval and grounded Groq generation.',
     metrics: [
@@ -164,7 +168,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'Solo Research & Evaluation',
     event: 'Phases 0–2 Complete · Chronological Split',
-    accent: '#f59e0b',
+    accent: '#E0A458',
+    accentLight: '#9A631A',
     summary:
       '<300MB RAM streaming sampler over 36M+ e-commerce events (66,386 SKUs). Benchmarked Popularity, recency-decayed ItemCF, and PyTorch GRU4Rec on 24,968 validation examples.',
     metrics: [
@@ -201,7 +206,8 @@ export const flagshipProjects = [
     year: '2026',
     role: 'Full-Stack Deployment',
     event: 'Live Deployment · Vercel + Render',
-    accent: '#22c55e',
+    accent: '#4CC38A',
+    accentLight: '#1E7A4C',
     summary:
       'Real-time incident triage dashboard with a 7-state guarded finite state machine, SHA-256 alert deduplication, RBAC, and live Socket.IO broadcasts.',
     metrics: [
