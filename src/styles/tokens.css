@@ -1,0 +1,40 @@
+:root {
+  /* Palette — Editorial Obsidian + Signal Vermilion */
+  --bg: #060709;
+  --bg-elev: #0c0e13;
+  --bg-card: rgba(13, 16, 22, 0.72);
+  --bg-card-hover: rgba(18, 22, 30, 0.88);
+  --bg-glass: rgba(8, 10, 14, 0.78);
+
+  --ink: #f3f4f6;
+  --ink-dim: #c1c7d2;
+  --ink-muted: #98a0af;
+  --ink-faint: #6c7485;
+
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  --accent: #ff5a1f;
+  --accent-soft: rgba(255, 90, 31, 0.14);
+  --merged: #22c55e;
+  --merged-soft: rgba(34, 197, 94, 0.12);
+  --review: #f59e0b;
+  --review-soft: rgba(245, 158, 11, 0.12);
+  --muted-badge: #94a3b8;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container: 1220px;
+  --nav-h: 72px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
