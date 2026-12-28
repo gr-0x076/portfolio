@@ -11,11 +11,9 @@ function getBadgeClass(status) {
   return 'badge badge-neutral';
 }
 
-export default function OssLedger({ theme = 'dark', onAccentHover }) {
+export default function OssLedger() {
   const [filter, setFilter] = useState('ALL');
   const [openId, setOpenId] = useState('OSS-003');
-  const defaultAccent = theme === 'light' ? '#C23B12' : '#FF5A1F';
-  const ossAccent = theme === 'light' ? '#1E7A4C' : '#3CB371';
 
   const visible = useMemo(() => {
     if (filter === 'ALL') return ossContributions;
@@ -25,12 +23,7 @@ export default function OssLedger({ theme = 'dark', onAccentHover }) {
   }, [filter]);
 
   return (
-    <section
-      id="oss"
-      className="section"
-      onMouseEnter={() => onAccentHover(ossAccent)}
-      onMouseLeave={() => onAccentHover(defaultAccent)}
-    >
+    <section id="oss" className="section">
       <div className="container">
         <header className="section-header" data-reveal>
           <div>

@@ -310,9 +310,14 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-project-title"
+      data-lenis-prevent
       onClick={onClose}
     >
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="drawer-panel"
+        data-lenis-prevent
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="drawer-top">
           <span className="badge badge-neutral">
             {project.index} / {project.category}

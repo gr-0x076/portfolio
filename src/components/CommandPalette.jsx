@@ -8,7 +8,6 @@ import {
   GitPullRequest,
   Moon,
   Search,
-  Sparkles,
   Sun,
   Terminal,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ export default function CommandPalette({
   onSelectProject,
   onOpenTerminal,
   onOpenCv,
-  onSetQuality,
 }) {
   useEffect(() => {
     if (!open) return undefined;
@@ -52,9 +50,10 @@ export default function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
+      data-lenis-prevent
       onClick={onClose}
     >
-      <div className="cmdk-dialog" onClick={(e) => e.stopPropagation()}>
+      <div className="cmdk-dialog" data-lenis-prevent onClick={(e) => e.stopPropagation()}>
         <Command label="Portfolio command palette">
           <div className="cmdk-input-wrap">
             <Search size={16} color="var(--ink-faint)" />
@@ -73,8 +72,8 @@ export default function CommandPalette({
               </Command.Item>
               <Command.Item onSelect={() => run(onToggleTheme)}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-                  Switch to {theme === 'dark' ? 'Daylight Paper' : 'Obsidian Dark'} Theme
+                  {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+                  Switch to {theme === 'light' ? 'Matte Graphite (Dark)' : 'Stone Paper (Light)'}
                 </span>
                 <ArrowRight size={13} />
               </Command.Item>
@@ -140,15 +139,6 @@ export default function CommandPalette({
               ))}
             </Command.Group>
 
-            <Command.Group heading="3D WebGL Manifold Quality">
-              {['high', 'lite', 'off'].map((tier) => (
-                <Command.Item key={tier} onSelect={() => run(() => onSetQuality(tier))}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <Sparkles size={13} /> Set 3D Shaders: {tier.toUpperCase()}
-                  </span>
-                </Command.Item>
-              ))}
-            </Command.Group>
           </Command.List>
         </Command>
       </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Command, Menu, Moon, Sparkles, Sun, Terminal, X } from 'lucide-react';
+import { Command, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const NAV_ITEMS = [
@@ -15,8 +15,6 @@ export default function Navbar({
   activeSection,
   theme,
   onToggleTheme,
-  quality,
-  onCycleQuality,
   onOpenPalette,
   onOpenTerminal,
   onJump,
@@ -39,9 +37,8 @@ export default function Navbar({
               e.preventDefault();
               handleNav('hero');
             }}
-            data-cursor="TOP"
           >
-            <span className="nav-brand-dot" aria-hidden="true" />
+            <span className="nav-brand-mark" aria-hidden="true" />
             <span className="nav-brand-handle">{profile.handle}</span>
             <span className="nav-brand-tag">/ BLR</span>
           </a>
@@ -67,30 +64,17 @@ export default function Navbar({
               type="button"
               className="nav-pill nav-icon-pill"
               onClick={onToggleTheme}
-              title={theme === 'dark' ? 'Switch to Daylight Paper theme' : 'Switch to Obsidian Dark theme'}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              data-cursor={theme === 'dark' ? 'PAPER' : 'DARK'}
+              title={theme === 'light' ? 'Switch to Matte Graphite (dark)' : 'Switch to Stone Paper (light)'}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
-            </button>
-
-            <button
-              type="button"
-              className="nav-pill nav-desktop-only"
-              onClick={onCycleQuality}
-              title="Toggle 3D WebGL manifold quality (High / Lite / Off)"
-              data-cursor="3D"
-            >
-              <Sparkles size={12} />
-              <span>3D: {quality.toUpperCase()}</span>
+              {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
             </button>
 
             <button
               type="button"
               className="nav-pill nav-desktop-only"
               onClick={onOpenPalette}
-              title="Open command palette"
-              data-cursor="⌘K"
+              title="Open command palette (⌘K)"
             >
               <Command size={12} />
               <span>Search</span>
@@ -102,7 +86,6 @@ export default function Navbar({
               className="nav-pill nav-pill-accent nav-desktop-only"
               onClick={onOpenTerminal}
               title="Open interactive POSIX shell (`)"
-              data-cursor="RUN"
             >
               <Terminal size={12} />
               <span>Shell</span>
@@ -122,7 +105,12 @@ export default function Navbar({
       </header>
 
       {mobileOpen && (
-        <div className="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+        <div
+          className="mobile-drawer"
+          role="dialog"
+          aria-label="Mobile navigation"
+          data-lenis-prevent
+        >
           <div className="mobile-drawer-links">
             {NAV_ITEMS.map((item, idx) => (
               <button
@@ -161,12 +149,8 @@ export default function Navbar({
               Command Menu
             </button>
             <button type="button" className="nav-pill" onClick={onToggleTheme}>
-              {theme === 'dark' ? <Sun size={12} /> : <Moon size={12} />}
-              {theme === 'dark' ? 'Daylight Paper' : 'Obsidian Dark'}
-            </button>
-            <button type="button" className="nav-pill" onClick={onCycleQuality}>
-              <Sparkles size={12} />
-              3D: {quality.toUpperCase()}
+              {theme === 'light' ? <Moon size={12} /> : <Sun size={12} />}
+              {theme === 'light' ? 'Matte Graphite' : 'Stone Paper'}
             </button>
           </div>
         </div>

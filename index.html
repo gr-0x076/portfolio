@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#07080B" />
+  <meta name="theme-color" content="#F4F1EA" />
   <title>Mohith GR — Systems, Open-Source &amp; Applied ML Engineer</title>
   <meta
     name="description"
@@ -31,13 +31,11 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('mg-theme');
-        var theme = saved === 'light' || saved === 'dark'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var saved = localStorage.getItem('mg-theme-v2');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F3EC' : '#07080B');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#121417' : '#F4F1EA');
       } catch (e) {}
     })();
   </script>

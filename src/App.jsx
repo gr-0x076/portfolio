@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,52 +15,26 @@ import ProjectDrawer from './components/ProjectDrawer';
 import CommandPalette from './components/CommandPalette';
 import TerminalDrawer from './components/TerminalDrawer';
 import CvModal from './components/CvModal';
-import CustomCursor from './components/CustomCursor';
-import ScrollRail from './components/ScrollRail';
-
-const ManifoldCanvas = lazy(() => import('./three/ManifoldCanvas'));
-
-function ManifoldFallback() {
-  return (
-    <div className="manifold-stage is-fallback" aria-hidden="true">
-      <div className="manifold-fallback-grid" />
-      <div className="manifold-vignette" />
-    </div>
-  );
-}
 
 gsap.registerPlugin(ScrollTrigger);
 
-const QUALITY_ORDER = ['high', 'lite', 'off'];
 const SECTION_IDS = ['hero', 'oss', 'systems', 'lab', 'about', 'contact'];
-const THEME_ACCENTS = { dark: '#FF5A1F', light: '#C23B12' };
 
 function detectInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   const attr = document.documentElement.dataset.theme;
-  if (attr === 'light' || attr === 'dark') return attr;
+  if (attr === 'dark' || attr === 'light') return attr;
   try {
-    const saved = window.localStorage.getItem('mg-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
+    const saved = window.localStorage.getItem('mg-theme-v2');
+    if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // ignore storage errors
   }
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
-
-function detectInitialQuality() {
-  if (typeof window === 'undefined') return 'lite';
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
-  const mobile = window.innerWidth <= 768;
-  const cores = navigator.hardwareConcurrency || 4;
-  if (mobile || cores <= 4) return 'lite';
-  return 'high';
+  return 'light';
 }
 
 export default function App() {
   const [theme, setTheme] = useState(detectInitialTheme);
-  const [quality, setQuality] = useState(detectInitialQuality);
-  const [accentHex, setAccentHex] = useState(() => THEME_ACCENTS[detectInitialTheme()]);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('hero');
@@ -71,34 +45,30 @@ export default function App() {
   const [cvOpen, setCvOpen] = useState(false);
 
   const lenisRef = useRef(null);
-  const scrollStateRef = useRef({ progress: 0, velocity: 0 });
   const anyModalOpen = Boolean(selectedProject || paletteOpen || terminalOpen || cvOpen);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F3EC' : '#07080B');
-    setAccentHex(THEME_ACCENTS[theme]);
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121417' : '#F4F1EA');
     try {
-      window.localStorage.setItem('mg-theme', theme);
+      window.localStorage.setItem('mg-theme-v2', theme);
     } catch {
       // ignore storage errors
     }
   }, [theme]);
 
   const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
-  // Sync Lenis smooth scroll with GSAP ScrollTrigger & WebGL manifold uniforms
+  // Calm smooth scroll via Lenis, explicitly yielding wheel/touch inside [data-lenis-prevent] modals
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       const onNativeScroll = () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const progress = window.scrollY / max;
-        scrollStateRef.current.progress = progress;
-        setScrollProgress(progress);
+        setScrollProgress(window.scrollY / max);
         setScrolled(window.scrollY > 36);
       };
       window.addEventListener('scroll', onNativeScroll, { passive: true });
@@ -106,25 +76,21 @@ export default function App() {
     }
 
     const lenis = new Lenis({
-      duration: 1.08,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      syncTouch: false,
+      prevent: (node) => Boolean(node?.closest?.('[data-lenis-prevent]')),
     });
     lenisRef.current = lenis;
 
     lenis.on('scroll', (e) => {
       ScrollTrigger.update();
-      const progress = e.progress || 0;
-      scrollStateRef.current.progress = progress;
-      scrollStateRef.current.velocity = e.velocity || 0;
-      setScrollProgress(progress);
+      setScrollProgress(e.progress || 0);
       setScrolled((e.scroll || 0) > 36);
     });
 
-    const tickerFn = (time) => {
-      lenis.raf(time * 1000);
-    };
+    const tickerFn = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
@@ -135,44 +101,48 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll while modal / drawer is open
+  // Lock background page scroll while modal/drawer is open without blocking inner touch scroll
   useEffect(() => {
-    if (!lenisRef.current) return;
     if (anyModalOpen) {
-      lenisRef.current.stop();
+      lenisRef.current?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     } else {
-      lenisRef.current.start();
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
     }
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
   }, [anyModalOpen]);
 
-  // Kinetic hero entrance + scroll-triggered reveals
+  // Subtle masked hero entrance & non-hidden section glide
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return undefined;
 
     const ctx = gsap.context(() => {
       gsap.from('.hero-line-inner', {
-        yPercent: 112,
-        duration: 1.0,
-        stagger: 0.1,
+        yPercent: 108,
+        duration: 0.85,
+        stagger: 0.08,
         ease: 'expo.out',
         clearProps: 'transform',
       });
       gsap.from('.hero-stagger', {
-        y: 22,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
-        delay: 0.18,
+        y: 16,
+        duration: 0.7,
+        stagger: 0.06,
+        delay: 0.12,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform',
       });
-
-      // Keep text visible (no opacity: 0 trap for Ctrl+F or pre-scroll previews)
       gsap.utils.toArray('[data-reveal]').forEach((el) => {
         gsap.from(el, {
-          y: 20,
-          duration: 0.65,
+          y: 18,
+          duration: 0.6,
           ease: 'power3.out',
           clearProps: 'transform',
           scrollTrigger: {
@@ -187,14 +157,11 @@ export default function App() {
     return () => ctx.revert();
   }, []);
 
-  // Active section IntersectionObserver
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
       { rootMargin: '-32% 0px -52% 0px', threshold: 0.01 }
@@ -208,12 +175,10 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Global keyboard shortcuts (Cmd/Ctrl+K for palette, ` for POSIX shell)
   useEffect(() => {
     const onKey = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
       const typing = tag === 'input' || tag === 'textarea' || e.target?.isContentEditable;
-
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((v) => !v);
@@ -236,22 +201,15 @@ export default function App() {
     }
   }, []);
 
-  const handleCycleQuality = useCallback(() => {
-    setQuality((prev) => QUALITY_ORDER[(QUALITY_ORDER.indexOf(prev) + 1) % QUALITY_ORDER.length]);
-  }, []);
-
   return (
     <>
-      <Suspense fallback={<ManifoldFallback />}>
-        <ManifoldCanvas
-          quality={quality}
-          theme={theme}
-          accentHex={accentHex}
-          scrollRef={scrollStateRef}
-        />
-      </Suspense>
+      <div className="drafting-backdrop" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
-      <CustomCursor />
+      <div
+        className="scroll-progress-bar"
+        style={{ transform: `scaleX(${Math.min(Math.max(scrollProgress, 0), 1)})` }}
+        aria-hidden="true"
+      />
 
       <div className="app-shell">
         <Navbar
@@ -259,14 +217,10 @@ export default function App() {
           activeSection={activeSection}
           theme={theme}
           onToggleTheme={handleToggleTheme}
-          quality={quality}
-          onCycleQuality={handleCycleQuality}
           onOpenPalette={() => setPaletteOpen(true)}
           onOpenTerminal={() => setTerminalOpen(true)}
           onJump={handleJump}
         />
-
-        <ScrollRail activeSection={activeSection} progress={scrollProgress} onJump={handleJump} />
 
         <main>
           <Hero
@@ -275,12 +229,8 @@ export default function App() {
             onOpenTerminal={() => setTerminalOpen(true)}
           />
           <VelocityMarquee />
-          <OssLedger theme={theme} onAccentHover={setAccentHex} />
-          <ProjectsSection
-            theme={theme}
-            onSelectProject={setSelectedProject}
-            onAccentHover={setAccentHex}
-          />
+          <OssLedger />
+          <ProjectsSection onSelectProject={setSelectedProject} />
           <LabArchive />
           <AboutSection />
           <ContactSection onOpenCv={() => setCvOpen(true)} onOpenTerminal={() => setTerminalOpen(true)} />
@@ -302,7 +252,6 @@ export default function App() {
         onSelectProject={setSelectedProject}
         onOpenTerminal={() => setTerminalOpen(true)}
         onOpenCv={() => setCvOpen(true)}
-        onSetQuality={setQuality}
       />
 
       <TerminalDrawer
@@ -310,7 +259,6 @@ export default function App() {
         onClose={() => setTerminalOpen(false)}
         onSelectProject={setSelectedProject}
         onOpenCv={() => setCvOpen(true)}
-        onSetQuality={setQuality}
         onSetTheme={setTheme}
       />
 

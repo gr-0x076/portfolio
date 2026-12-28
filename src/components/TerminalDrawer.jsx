@@ -28,9 +28,6 @@ const COMMANDS = [
   'cv',
   'theme dark',
   'theme light',
-  'shader high',
-  'shader lite',
-  'shader off',
   'clear',
   'exit',
 ];
@@ -52,11 +49,10 @@ export default function TerminalDrawer({
   onClose,
   onSelectProject,
   onOpenCv,
-  onSetQuality,
   onSetTheme,
 }) {
   const [input, setInput] = useState('');
-  const [amberMode, setAmberMode] = useState(false);
+  const [mutedOlive, setMutedOlive] = useState(false);
   const [history, setHistory] = useState([]);
   const [histIdx, setHistIdx] = useState(-1);
   const [lines, setLines] = useState([
@@ -121,8 +117,7 @@ export default function TerminalDrawer({
             'open <project-id>       — open interactive case-study drawer',
             'skills | edu | contact  — inspect verified profile sections',
             'cv                      — open printable resume modal',
-            'theme <dark|light>      — switch Obsidian / Daylight Paper theme',
-            'shader <high|lite|off>  — switch WebGL Eigen-Manifold quality',
+            'theme <light|dark>      — switch Stone Paper / Matte Graphite',
             'clear | exit            — clear output or close shell',
           ].join('\n'),
         },
@@ -235,19 +230,10 @@ export default function TerminalDrawer({
     if (head === 'theme') {
       if (arg === 'dark' || arg === 'light') {
         onSetTheme(arg);
-        push([promptLine, { type: 'out', text: `Site theme set to ${arg === 'light' ? 'Daylight Paper' : 'Obsidian Dark'}.` }]);
+        push([promptLine, { type: 'out', text: `Site theme set to ${arg === 'light' ? 'Stone Paper' : 'Matte Graphite'}.` }]);
         return;
       }
-      push([promptLine, { type: 'dim', text: 'Usage: theme <dark|light>' }]);
-      return;
-    }
-    if (head === 'shader') {
-      if (['high', 'lite', 'off'].includes(arg)) {
-        onSetQuality(arg);
-        push([promptLine, { type: 'out', text: `WebGL Eigen-Manifold tier set to ${arg.toUpperCase()}.` }]);
-        return;
-      }
-      push([promptLine, { type: 'dim', text: 'Usage: shader <high|lite|off>' }]);
+      push([promptLine, { type: 'dim', text: 'Usage: theme <light|dark>' }]);
       return;
     }
 
@@ -293,8 +279,19 @@ export default function TerminalDrawer({
   };
 
   return (
-    <div className="terminal-overlay" role="dialog" aria-modal="true" aria-label="Interactive Shell" onClick={onClose}>
-      <div className={`terminal-window ${amberMode ? 'is-amber' : ''}`} onClick={(e) => e.stopPropagation()}>
+    <div
+      className="terminal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Interactive Shell"
+      data-lenis-prevent
+      onClick={onClose}
+    >
+      <div
+        className={`terminal-window ${mutedOlive ? 'is-sage' : ''}`}
+        data-lenis-prevent
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="terminal-head">
           <div className="terminal-dots" aria-hidden="true">
             <span />
@@ -306,10 +303,10 @@ export default function TerminalDrawer({
             <button
               type="button"
               className="contact-copy-btn"
-              style={{ padding: '2px 8px', fontSize: 10, color: '#cbd5e1', borderColor: 'rgba(255,255,255,0.2)' }}
-              onClick={() => setAmberMode((v) => !v)}
+              style={{ padding: '2px 8px', fontSize: 10, color: '#C2C6CE', borderColor: 'rgba(255,255,255,0.2)' }}
+              onClick={() => setMutedOlive((v) => !v)}
             >
-              {amberMode ? 'CRT: AMBER' : 'CRT: STD'}
+              {mutedOlive ? 'INK: SAGE' : 'INK: BRASS'}
             </button>
             <button
               type="button"

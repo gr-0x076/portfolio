@@ -17,8 +17,19 @@ export default function CvModal({ open, onClose }) {
   if (!open) return null;
 
   return (
-    <div className="cv-overlay" role="dialog" aria-modal="true" aria-label="Mohith GR CV" onClick={onClose}>
-      <div className="cv-sheet cv-printable" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="cv-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mohith GR CV"
+      data-lenis-prevent
+      onClick={onClose}
+    >
+      <div
+        className="cv-sheet cv-printable"
+        data-lenis-prevent
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="cv-head">
           <div>
             <h2 style={{ fontSize: 24, fontWeight: 600 }}>{profile.name}</h2>
