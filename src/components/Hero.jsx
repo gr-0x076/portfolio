@@ -26,34 +26,6 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
-      {/* Hidden SVG filters for true chromatic poster duotone portraits (Vermilion / Copper + Warm Paper) */}
-      <svg className="sr-only" aria-hidden="true" focusable="false">
-        <defs>
-          <filter id="mg-duotone-light" colorInterpolationFilters="sRGB">
-            <feColorMatrix
-              type="matrix"
-              values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"
-            />
-            <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.42 0.72 0.96" />
-              <feFuncG type="table" tableValues="0.11 0.30 0.93" />
-              <feFuncB type="table" tableValues="0.05 0.19 0.89" />
-            </feComponentTransfer>
-          </filter>
-          <filter id="mg-duotone-dark" colorInterpolationFilters="sRGB">
-            <feColorMatrix
-              type="matrix"
-              values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0"
-            />
-            <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.27 0.78 0.95" />
-              <feFuncG type="table" tableValues="0.09 0.38 0.91" />
-              <feFuncB type="table" tableValues="0.05 0.22 0.85" />
-            </feComponentTransfer>
-          </filter>
-        </defs>
-      </svg>
-
       {/* Blueprint crosshair layer revealed softly around the pointer */}
       <div className="hero-blueprint-reveal" aria-hidden="true" />
 
@@ -106,7 +78,7 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
                 <source srcSet={profile.portrait} type="image/webp" />
                 <img
                   src={profile.portraitFallback}
-                  alt="Duotone portrait of Mohith GR"
+                  alt="Monochrome studio portrait of Mohith GR"
                   className="portrait-img"
                   loading="eager"
                 />

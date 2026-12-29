@@ -9,7 +9,7 @@ export const flagshipProjects = [
     role: 'Solo ML Engineering',
     event: 'Kaggle Code Competition · 21,397 Images',
     accent: '#6DB37F',
-    accentLight: '#2E7241',
+    accentLight: '#2B6A3E',
     summary:
       'Diagnosed a stale-checkpoint bug and metric-loss mismatch, jumping from 0.56 V1 LB to 0.8875 Kaggle Private LB (89.50% local w/ 4× TTA).',
     metrics: [
@@ -60,7 +60,7 @@ export const flagshipProjects = [
     role: 'Solo Full-Stack Build',
     event: 'IIT Madras MAD-1 · Private Academic Repo',
     accent: '#7C93B8',
-    accentLight: '#36507A',
+    accentLight: '#2E4A75',
     summary:
       '4,945-line Flask portal with 43 routes across 4 blueprints, 10 normalized SQLAlchemy ORM models, OpenAPI 3.0.3 spec, 3-role RBAC, and strict server invariants.',
     metrics: [
@@ -97,7 +97,7 @@ export const flagshipProjects = [
     role: 'Solo Systems Project',
     event: '69 Commits · 934-line Main.java',
     accent: '#D6C7A9',
-    accentLight: '#6E5B3A',
+    accentLight: '#6B532B',
     summary:
       'POSIX-style shell supporting built-ins, multi-stage pipelines, stdout/stderr redirections, background job reaping, quoting, and longest-common-prefix tab completion.',
     metrics: [
@@ -136,7 +136,7 @@ export const flagshipProjects = [
     role: 'End-to-End Pipeline Author',
     event: 'Oct 2026 · Pytest Verified',
     accent: '#FF5A1F',
-    accentLight: '#C23B12',
+    accentLight: '#B83714',
     summary:
       'Unifies PDFs, images, audio, and video under one provenance-preserving Evidence dataclass with weighted content/entity overlap retrieval and grounded Groq generation.',
     metrics: [
@@ -169,7 +169,7 @@ export const flagshipProjects = [
     role: 'Solo Research & Evaluation',
     event: 'Phases 0–2 Complete · Chronological Split',
     accent: '#E0A458',
-    accentLight: '#9A631A',
+    accentLight: '#8A520B',
     summary:
       '<300MB RAM streaming sampler over 36M+ e-commerce events (66,386 SKUs). Benchmarked Popularity, recency-decayed ItemCF, and PyTorch GRU4Rec on 24,968 validation examples.',
     metrics: [
@@ -207,7 +207,7 @@ export const flagshipProjects = [
     role: 'Full-Stack Deployment',
     event: 'Live Deployment · Vercel + Render',
     accent: '#4CC38A',
-    accentLight: '#1E7A4C',
+    accentLight: '#1B6B46',
     summary:
       'Real-time incident triage dashboard with a 7-state guarded finite state machine, SHA-256 alert deduplication, RBAC, and live Socket.IO broadcasts.',
     metrics: [

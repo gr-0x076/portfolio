@@ -197,7 +197,10 @@ export default function ProjectsSection({ onSelectProject }) {
                 key={project.id}
                 type="button"
                 className={`project-card ${spanClass}`}
-                style={{ '--card-accent': project.accent }}
+                style={{
+                  '--card-accent-light': project.accentLight,
+                  '--card-accent-dark': project.accent,
+                }}
                 onClick={() => onSelectProject(project)}
                 data-reveal
               >
