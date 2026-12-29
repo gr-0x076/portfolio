@@ -26,30 +26,26 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
   };
 
   return (
-    <section id="contact" className="section" style={{ paddingBottom: 24 }}>
+    <section id="contact" className="section band-elev" style={{ paddingBottom: 32 }}>
       <div className="container">
-        <div className="contact-panel" data-reveal>
+        {/* Bold Inverted Monolith Card */}
+        <div className="contact-monolith" data-reveal>
           <div>
-            <div className="section-kicker">05 / Contact</div>
-            <h2 className="contact-headline">
+            <div className="monolith-kicker">05 / Contact</div>
+            <h2 className="monolith-headline">
               Let&apos;s build systems that <em>hold up.</em>
             </h2>
-            <p className="contact-sub">
+            <p className="monolith-sub">
               Currently seeking paid Software Engineering / Backend Engineering internships
               (Remote alongside college, or Bengaluru full-time). Happy to talk SciPy internals,
               backend architecture, or applied ML evaluations.
             </p>
 
             <div className="contact-direct-list">
-              <div className="contact-direct-row">
+              <div className="monolith-direct-row">
                 <Mail size={15} />
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                <button
-                  type="button"
-                  className="contact-copy-btn"
-                  onClick={handleCopyEmail}
-                  data-cursor="COPY"
-                >
+                <button type="button" className="monolith-copy-btn" onClick={handleCopyEmail}>
                   {copied ? <Check size={11} /> : <Copy size={11} />}
                   {copied ? 'Copied' : 'Copy'}
                 </button>
@@ -57,48 +53,20 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
             </div>
 
             <div className="contact-socials">
-              <a
-                href={profile.links.github}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost btn-sm"
-                data-cursor="OPEN"
-              >
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="monolith-btn-ghost">
                 GitHub <ArrowUpRight size={13} />
               </a>
-              <a
-                href={profile.links.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost btn-sm"
-                data-cursor="OPEN"
-              >
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="monolith-btn-ghost">
                 LinkedIn <ArrowUpRight size={13} />
               </a>
-              <a
-                href={profile.links.workJournal}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost btn-sm"
-                data-cursor="OPEN"
-              >
+              <a href={profile.links.workJournal} target="_blank" rel="noreferrer" className="monolith-btn-ghost">
                 Work Journal <ArrowUpRight size={13} />
               </a>
-              <a
-                href={profile.resumePdf}
-                download="Mohith_GR_Resume.pdf"
-                className="btn btn-primary btn-sm"
-                data-cursor="PDF"
-              >
+              <a href={profile.resumePdf} download="Mohith_GR_Resume.pdf" className="monolith-btn-primary">
                 <Download size={13} />
                 Resume PDF
               </a>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={onOpenCv}
-                data-cursor="CV"
-              >
+              <button type="button" className="monolith-btn-ghost" onClick={onOpenCv}>
                 <FileText size={13} />
                 Preview CV
               </button>
@@ -106,7 +74,7 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
           </div>
 
           <form className="contact-form" onSubmit={handleMailtoSubmit}>
-            <div className="field">
+            <div className="monolith-field">
               <label htmlFor="contact-name">Your Name</label>
               <input
                 id="contact-name"
@@ -117,7 +85,7 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
                 required
               />
             </div>
-            <div className="field">
+            <div className="monolith-field">
               <label htmlFor="contact-subject">Subject</label>
               <input
                 id="contact-subject"
@@ -128,7 +96,7 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
                 required
               />
             </div>
-            <div className="field">
+            <div className="monolith-field">
               <label htmlFor="contact-message">Message</label>
               <textarea
                 id="contact-message"
@@ -138,11 +106,11 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
                 required
               />
             </div>
-            <button type="submit" className="btn btn-primary" data-cursor="SEND">
+            <button type="submit" className="monolith-btn-primary monolith-submit">
               <Send size={14} />
               Open in Mail Client
             </button>
-            <p className="form-hint">
+            <p className="monolith-hint">
               No backend trackers — composes directly to {profile.email}.
             </p>
           </form>

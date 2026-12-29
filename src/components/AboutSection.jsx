@@ -1,21 +1,22 @@
 import { profile } from '../data/profile';
 
+const CREDENTIALS = [
+  { value: '130+', label: 'LeetCode Solved', sub: 'DSA · Graphs · DP' },
+  { value: '96.46%ile', label: 'JEE Main 2025', sub: '97%ile Mathematics' },
+  { value: '99 / 100', label: 'Class XII Maths', sub: 'Board Distinction' },
+  { value: 'A Grade', label: 'NCC Certificate A', sub: '4 Karnataka Battalion' },
+];
+
 export default function AboutSection() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <header className="section-header" data-reveal>
-          <div>
-            <div className="section-kicker">04 / Trajectory &amp; Stack</div>
-            <h2 className="section-title">
-              Built from <em>first principles</em>
-            </h2>
-          </div>
-          <p className="section-note">
-            Two concurrent CS &amp; Data Science programmes, grounded in upstream open-source code
-            review, testing discipline, and readable engineering.
-          </p>
-        </header>
+        <div className="about-top-kicker" data-reveal>
+          <div className="section-kicker">04 / Trajectory &amp; Stack</div>
+          <h2 className="section-title">
+            Built from <em>first principles</em>
+          </h2>
+        </div>
 
         <div className="about-grid">
           <div data-reveal>
@@ -79,13 +80,13 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="bento-grid" aria-label="Credentials and milestones" data-reveal>
-          {profile.achievements.map((ach) => (
-            <div key={ach.title} className={`bento-cell ${ach.span}`}>
-              <div className="bento-eyebrow">{ach.eyebrow}</div>
-              <div className="bento-value">{ach.value}</div>
-              <div className="bento-title">{ach.title}</div>
-              <div className="bento-detail">{ach.detail}</div>
+        {/* Sleek Horizontal Credential Ribbon (no duplicated hero metrics!) */}
+        <div className="credential-ribbon" aria-label="Additional credentials" data-reveal>
+          {CREDENTIALS.map((c) => (
+            <div key={c.label} className="credential-cell">
+              <div className="credential-val">{c.value}</div>
+              <div className="credential-lbl">{c.label}</div>
+              <div className="credential-sub">{c.sub}</div>
             </div>
           ))}
         </div>

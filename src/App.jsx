@@ -86,8 +86,12 @@ export default function App() {
 
     lenis.on('scroll', (e) => {
       ScrollTrigger.update();
+      const s = e.scroll || 0;
       setScrollProgress(e.progress || 0);
-      setScrolled((e.scroll || 0) > 36);
+      setScrolled(s > 36);
+      // Calm scroll-linked horizontal kinetic drift on hero display lines (clamped, GPU transform only)
+      const shift = Math.min(s, 700) * 0.065;
+      document.documentElement.style.setProperty('--hero-shift', `${shift.toFixed(1)}px`);
     });
 
     const tickerFn = (time) => lenis.raf(time * 1000);
@@ -225,6 +229,7 @@ export default function App() {
         <main>
           <Hero
             onExploreSystems={() => handleJump('systems')}
+            onJumpOss={() => handleJump('oss')}
             onOpenCv={() => setCvOpen(true)}
             onOpenTerminal={() => setTerminalOpen(true)}
           />

@@ -23,19 +23,23 @@ export default function OssLedger() {
   }, [filter]);
 
   return (
-    <section id="oss" className="section">
+    <section id="oss" className="section band-elev">
       <div className="container">
-        <header className="section-header" data-reveal>
+        <header className="oss-header" data-reveal>
           <div>
             <div className="section-kicker">01 / Open-Source Ledger</div>
             <h2 className="section-title">
               Upstream fixes in <em>production libraries</em>
             </h2>
+            <p className="oss-header-note">
+              Credited in the SciPy <code>v2.0.0rc1</code> release author list. Exact diffs pulled
+              from GitHub — expand any row to inspect the patch.
+            </p>
           </div>
-          <p className="section-note">
-            Credited in the SciPy <code>v2.0.0rc1</code> release author list. Live PR states
-            verified directly against GitHub — expand any row to inspect the fix.
-          </p>
+          <div className="oss-watermark" aria-hidden="true">
+            <span className="oss-watermark-num">03</span>
+            <span className="oss-watermark-lbl">MERGED<br />UPSTREAM</span>
+          </div>
         </header>
 
         <div className="filter-row" role="tablist" aria-label="Filter open-source contributions">

@@ -13,8 +13,8 @@ BORDER = (196, 191, 180)
 INK = (20, 22, 25)         # Deep charcoal
 INK_DIM = (58, 63, 72)
 INK_FAINT = (89, 94, 104)
-STEEL = (29, 53, 74)       # Oxford Steel accent
-BRASS = (148, 124, 86)     # Subtle bronze accent
+STEEL = (184, 55, 20)      # Burnt Vermilion accent
+BRASS = (20, 22, 25)       # Deep charcoal registration mark
 
 
 def load_font(paths, size):

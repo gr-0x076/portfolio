@@ -19,8 +19,8 @@ from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer
 OUT = Path(__file__).resolve().parent.parent / "public" / "Mohith_GR_Resume.pdf"
 
 DARK = colors.HexColor("#141619")
-MUTED = colors.HexColor("#4A4F59")
-ACCENT = colors.HexColor("#1D354A")
+MUTED = colors.HexColor("#494E58")
+ACCENT = colors.HexColor("#B83714")
 RULE = colors.HexColor("#CFCAC0")
 
 

@@ -3,11 +3,11 @@ import { Command, Menu, Moon, Sun, Terminal, X } from 'lucide-react';
 import { profile } from '../data/profile';
 
 const NAV_ITEMS = [
-  { id: 'oss', label: 'OSS' },
-  { id: 'systems', label: 'Systems' },
-  { id: 'lab', label: 'Lab' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'oss', label: 'OSS', num: '01' },
+  { id: 'systems', label: 'Systems', num: '02' },
+  { id: 'lab', label: 'Lab', num: '03' },
+  { id: 'about', label: 'About', num: '04' },
+  { id: 'contact', label: 'Contact', num: '05' },
 ];
 
 export default function Navbar({
@@ -21,6 +21,9 @@ export default function Navbar({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const activeNav = NAV_ITEMS.find((item) => item.id === activeSection);
+  const chapterText = activeNav ? `${activeNav.num}/05 · ${activeNav.label.toUpperCase()}` : '00/05 · INDEX';
+
   const handleNav = (id) => {
     setMobileOpen(false);
     onJump(id);
@@ -30,19 +33,24 @@ export default function Navbar({
     <>
       <header className={`navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container nav-inner">
-          <a
-            href="#hero"
-            className="nav-brand"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('hero');
-            }}
-          >
-            <span className="nav-brand-mark" aria-hidden="true" />
-            <span className="nav-brand-handle">{profile.handle}</span>
-            <span className="nav-brand-tag">/ BLR</span>
-          </a>
+          <div className="nav-brand-group">
+            <a
+              href="#hero"
+              className="nav-brand"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNav('hero');
+              }}
+            >
+              <span className="nav-brand-mark" aria-hidden="true" />
+              <span className="nav-brand-handle">{profile.handle}</span>
+            </a>
+            <span className="nav-chapter nav-desktop-only" aria-live="polite">
+              {chapterText}
+            </span>
+          </div>
 
+          {/* Floating Refractive Frosted Pill (restrained Liquid Glass) */}
           <nav className="nav-links" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => (
               <a
@@ -60,7 +68,6 @@ export default function Navbar({
           </nav>
 
           <div className="nav-actions">
-            {/* Tactile HIG Switch for Stone Paper <-> Matte Graphite */}
             <button
               type="button"
               role="switch"
@@ -90,7 +97,7 @@ export default function Navbar({
 
             <button
               type="button"
-              className="nav-pill nav-pill-accent nav-desktop-only has-tooltip"
+              className="nav-pill nav-desktop-only has-tooltip"
               data-tooltip="POSIX shell (press `)"
               onClick={onOpenTerminal}
             >
@@ -119,7 +126,7 @@ export default function Navbar({
           data-lenis-prevent
         >
           <div className="mobile-drawer-links">
-            {NAV_ITEMS.map((item, idx) => (
+            {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -127,7 +134,7 @@ export default function Navbar({
                 onClick={() => handleNav(item.id)}
               >
                 {item.label}
-                <span>0{idx + 1}</span>
+                <span>{item.num}</span>
               </button>
             ))}
           </div>
@@ -135,7 +142,7 @@ export default function Navbar({
           <div className="mobile-drawer-actions">
             <button
               type="button"
-              className="nav-pill nav-pill-accent"
+              className="nav-pill"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenTerminal();
