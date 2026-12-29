@@ -73,7 +73,6 @@ export default function OssLedger() {
                   className="oss-row-btn"
                   aria-expanded={isOpen}
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  data-cursor={isOpen ? 'HIDE' : 'DIFF'}
                 >
                   <span className="oss-id">{item.id}</span>
                   <span className="oss-repo">
@@ -94,43 +93,46 @@ export default function OssLedger() {
                   <ChevronDown size={16} className="oss-chevron" aria-hidden="true" />
                 </button>
 
-                {isOpen && (
-                  <div className="oss-expand">
-                    <div>
-                      <p className="oss-summary">{item.summary}</p>
-                      <div className="oss-meta-links">
-                        <a
-                          href={item.prUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-link"
-                          data-cursor="OPEN"
-                        >
-                          <GitPullRequest size={13} />
-                          View PR {item.prNumber}
-                          <ArrowUpRight size={12} />
-                        </a>
-                        <a
-                          href={item.notesUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-link"
-                          data-cursor="NOTES"
-                        >
-                          Engineering Log
-                          <ArrowUpRight size={12} />
-                        </a>
+                {/* Smooth CSS grid-row accordion */}
+                <div className={`oss-accordion-panel ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>
+                  <div className="oss-accordion-inner">
+                    <div className="oss-expand">
+                      <div>
+                        <p className="oss-summary">{item.summary}</p>
+                        <div className="oss-meta-links">
+                          <a
+                            href={item.prUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-link"
+                            tabIndex={isOpen ? 0 : -1}
+                          >
+                            <GitPullRequest size={13} />
+                            View PR {item.prNumber}
+                            <ArrowUpRight size={12} />
+                          </a>
+                          <a
+                            href={item.notesUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-link"
+                            tabIndex={isOpen ? 0 : -1}
+                          >
+                            Engineering Log
+                            <ArrowUpRight size={12} />
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="code-card">
+                        <div className="code-card-head">{item.snippetTitle}</div>
+                        <pre>
+                          <code>{item.snippet}</code>
+                        </pre>
                       </div>
                     </div>
-
-                    <div className="code-card">
-                      <div className="code-card-head">{item.snippetTitle}</div>
-                      <pre>
-                        <code>{item.snippet}</code>
-                      </pre>
-                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

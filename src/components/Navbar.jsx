@@ -60,21 +60,28 @@ export default function Navbar({
           </nav>
 
           <div className="nav-actions">
+            {/* Tactile HIG Switch for Stone Paper <-> Matte Graphite */}
             <button
               type="button"
-              className="nav-pill nav-icon-pill"
+              role="switch"
+              aria-checked={theme === 'dark'}
+              aria-label={theme === 'light' ? 'Switch to Matte Graphite dark theme' : 'Switch to Stone Paper light theme'}
+              className={`theme-switch has-tooltip ${theme === 'dark' ? 'is-dark' : ''}`}
+              data-tooltip={theme === 'light' ? 'Matte Graphite' : 'Stone Paper'}
               onClick={onToggleTheme}
-              title={theme === 'light' ? 'Switch to Matte Graphite (dark)' : 'Switch to Stone Paper (light)'}
-              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
+              <span className="theme-switch-track" aria-hidden="true">
+                <Sun size={11} className="theme-switch-icon-l" />
+                <Moon size={11} className="theme-switch-icon-r" />
+                <span className="theme-switch-thumb" />
+              </span>
             </button>
 
             <button
               type="button"
-              className="nav-pill nav-desktop-only"
+              className="nav-pill nav-desktop-only has-tooltip"
+              data-tooltip="Search projects & PRs"
               onClick={onOpenPalette}
-              title="Open command palette (⌘K)"
             >
               <Command size={12} />
               <span>Search</span>
@@ -83,9 +90,9 @@ export default function Navbar({
 
             <button
               type="button"
-              className="nav-pill nav-pill-accent nav-desktop-only"
+              className="nav-pill nav-pill-accent nav-desktop-only has-tooltip"
+              data-tooltip="POSIX shell (press `)"
               onClick={onOpenTerminal}
-              title="Open interactive POSIX shell (`)"
             >
               <Terminal size={12} />
               <span>Shell</span>

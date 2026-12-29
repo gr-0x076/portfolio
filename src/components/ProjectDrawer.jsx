@@ -318,10 +318,17 @@ export default function ProjectDrawer({ project, onClose, onOpenTerminal }) {
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="sheet-grab-handle" aria-hidden="true" />
         <div className="drawer-top">
-          <span className="badge badge-neutral">
-            {project.index} / {project.category}
-          </span>
+          <nav className="breadcrumbs" aria-label="Breadcrumb">
+            <button type="button" className="crumb-link" onClick={onClose}>
+              Systems
+            </button>
+            <span className="crumb-sep" aria-hidden="true">&gt;</span>
+            <span className="crumb-mid">{project.category}</span>
+            <span className="crumb-sep" aria-hidden="true">&gt;</span>
+            <span className="crumb-current">{project.title}</span>
+          </nav>
           <button
             type="button"
             className="icon-close"

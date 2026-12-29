@@ -1,25 +1,31 @@
-import { useRef } from 'react';
 import { ArrowDownRight, FileText, MapPin, Terminal } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export default function Hero({ onExploreSystems, onOpenCv, onOpenTerminal }) {
-  const cardRef = useRef(null);
-
-  const handleCardMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    cardRef.current.style.transform = `perspective(900px) rotateY(${px * 9}deg) rotateX(${py * -9}deg)`;
-  };
-
-  const handleCardReset = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-  };
-
   return (
     <section id="hero" className="hero">
+      {/* Hidden SVG duotone filters mapping portrait shadows -> Oxford Steel / Graphite and highlights -> Stone Paper / Parchment */}
+      <svg className="sr-only" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="mg-duotone-light" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.09 0.94" />
+              <feFuncG type="table" tableValues="0.16 0.92" />
+              <feFuncB type="table" tableValues="0.24 0.88" />
+            </feComponentTransfer>
+          </filter>
+          <filter id="mg-duotone-dark" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.07 0.91" />
+              <feFuncG type="table" tableValues="0.08 0.88" />
+              <feFuncB type="table" tableValues="0.10 0.82" />
+            </feComponentTransfer>
+          </filter>
+        </defs>
+      </svg>
+
       <div className="container">
         <div className="hero-grid">
           <div className="hero-copy">
@@ -54,28 +60,17 @@ export default function Hero({ onExploreSystems, onOpenCv, onOpenTerminal }) {
                 type="button"
                 className="btn btn-primary"
                 onClick={onExploreSystems}
-                data-cursor="VIEW"
               >
                 Explore Systems
                 <ArrowDownRight size={16} />
               </button>
 
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={onOpenCv}
-                data-cursor="CV"
-              >
+              <button type="button" className="btn btn-ghost" onClick={onOpenCv}>
                 <FileText size={15} />
                 Preview CV
               </button>
 
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={onOpenTerminal}
-                data-cursor="RUN"
-              >
+              <button type="button" className="btn btn-ghost" onClick={onOpenTerminal}>
                 <Terminal size={15} />
                 Boot Shell
               </button>
@@ -90,13 +85,7 @@ export default function Hero({ onExploreSystems, onOpenCv, onOpenTerminal }) {
             </div>
           </div>
 
-          <div
-            ref={cardRef}
-            className="portrait-frame hero-stagger"
-            onPointerMove={handleCardMove}
-            onPointerLeave={handleCardReset}
-            data-cursor="ME"
-          >
+          <div className="portrait-frame hero-stagger">
             <span className="reticle reticle-tl" aria-hidden="true" />
             <span className="reticle reticle-tr" aria-hidden="true" />
             <span className="reticle reticle-bl" aria-hidden="true" />
@@ -107,7 +96,7 @@ export default function Hero({ onExploreSystems, onOpenCv, onOpenTerminal }) {
                 <source srcSet={profile.portrait} type="image/webp" />
                 <img
                   src={profile.portraitFallback}
-                  alt="Monochrome studio portrait of Mohith GR"
+                  alt="Duotone studio portrait of Mohith GR"
                   className="portrait-img"
                   loading="eager"
                 />

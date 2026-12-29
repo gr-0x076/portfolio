@@ -79,12 +79,13 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="achievements-grid" data-reveal>
+        <div className="bento-grid" aria-label="Credentials and milestones" data-reveal>
           {profile.achievements.map((ach) => (
-            <div key={ach.title} className="ach-card">
-              <div className="ach-meta">{ach.meta}</div>
-              <div className="ach-title">{ach.title}</div>
-              <div className="ach-detail">{ach.detail}</div>
+            <div key={ach.title} className={`bento-cell ${ach.span}`}>
+              <div className="bento-eyebrow">{ach.eyebrow}</div>
+              <div className="bento-value">{ach.value}</div>
+              <div className="bento-title">{ach.title}</div>
+              <div className="bento-detail">{ach.detail}</div>
             </div>
           ))}
         </div>
