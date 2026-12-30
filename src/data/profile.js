@@ -145,8 +145,8 @@ export const profile = {
     },
     {
       period: 'DEC 2026',
-      title: 'ConvNeXt-Tiny Computer Vision',
-      detail: 'Scaled Cassava Leaf Disease pipeline from 0.56 V1 LB to 0.8875 Kaggle Private LB via progressive resizing & bf16 AMP.',
+      title: 'Matplotlib PR & ConvNeXt-Tiny Vision',
+      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB; reviewed PreliZ #747 (fix landed in dc3da1b) and opened Matplotlib #32900 logit overflow fix.',
     },
   ],
 };

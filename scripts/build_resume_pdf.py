@@ -118,7 +118,7 @@ def main():
     story.extend(section_heading("Open-Source Contributions", st))
     story.append(
         Paragraph(
-            '<b>Contributor — SciPy, statsmodels, seaborn &amp; PreliZ</b> | <i>Oct 2026 – Present</i> · '
+            '<b>Contributor — SciPy, Matplotlib, statsmodels &amp; seaborn</b> | <i>Oct 2026 – Present</i> · '
             '<a href="https://github.com/gr-0x076/work-journal/tree/main/open-source" color="#4b5563">Work Journal</a>',
             st["role"],
         )
@@ -146,9 +146,10 @@ def main():
     )
     story.append(
         bullet(
-            '<b>In Review / Reviewed:</b> SciPy <b>#26868</b> (open: extrema scaling in <i>stats.pmean</i>); '
+            '<b>In Review / Reviewed:</b> Matplotlib <b>#32900</b> (open: logit autoscale float64 clamp &amp; <i>view_limits</i>); '
+            'SciPy <b>#26868</b> (open: extrema scaling in <i>stats.pmean</i>); '
             'seaborn <b>#4040</b> (open: duplicate index label alignment in <i>comp_data</i>); '
-            'PreliZ <b>#747</b> (reviewed: standardized moments / excess kurtosis); PreliZ <b>#742</b> (closed draft WIP).',
+            'PreliZ <b>#747</b> (reviewed: merged after zero-variance fix); PreliZ <b>#742</b> (closed draft WIP).',
             st,
         )
     )

@@ -100,7 +100,7 @@ export default function CommandPalette({
             <Command.Group heading="Sections">
               {[
                 ['hero', 'Overview / Top'],
-                ['oss', 'Open-Source Ledger (SciPy & statsmodels)'],
+                ['oss', 'Open-Source Ledger (SciPy, Matplotlib & statsmodels)'],
                 ['systems', 'Selected Systems'],
                 ['lab', 'Active Lab & Archive'],
                 ['about', 'Education, Stack & Timeline'],

@@ -65,6 +65,30 @@ export const ossContributions = [
 +     D_obs = 2*n * np.sum(special.xlogy(o/(1.0*nt), o/e), axis=axis)`,
   },
   {
+    id: 'OSS-008',
+    repo: 'matplotlib/matplotlib',
+    prNumber: '#32900',
+    prUrl: 'https://github.com/matplotlib/matplotlib/pull/32900',
+    notesUrl: 'https://github.com/gr-0x076/work-journal/blob/main/open-source/matplotlib/OSS-008-logit-autoscale-overflow.md',
+    subsystem: 'scale / ticker · LogitScale & LogitLocator',
+    status: 'IN REVIEW',
+    date: 'Dec 30, 2026',
+    milestone: 'Matplotlib',
+    title: 'Fix OverflowError when autoscaling logit axes near 1',
+    summary:
+      'Clamps upper logit bounds strictly below 1.0 using np.nextafter(1.0, 0.0) when minpos <= 2**-54 prevents 1 - minpos float64 rounding, and overrides LogitLocator.view_limits to clamp margin-expanded limits back inside (0, 1) (closes #32874).',
+    snippetTitle: 'lib/matplotlib/ticker.py & scale.py (exact diff)',
+    snippet: `// LogitScale.limit_range_for_scale (scale.py)
++ if not np.isfinite(minpos) or minpos <= 0:
+      minpos = 1e-7
++ min(1 - minpos, np.nextafter(1.0, 0.0))
+
+// LogitLocator (ticker.py)
++ vmax = min(1 - minpos, np.nextafter(1.0, 0.0))
++ def view_limits(self, dmin, dmax):
++     return self.nonsingular(dmin, dmax)`,
+  },
+  {
     id: 'OSS-005',
     repo: 'scipy/scipy',
     prNumber: '#26868',
@@ -122,14 +146,14 @@ export const ossContributions = [
     notesUrl: 'https://github.com/gr-0x076/work-journal/blob/main/open-source/preliz/OSS-007-match-moments-kurtosis-review.md',
     subsystem: 'matching · Peer Review (author: M-Colley)',
     status: 'REVIEWED',
-    date: 'Reviewed',
+    date: 'Reviewed · Merged',
     milestone: 'Peer Review',
     title: 'Review standardized moments, excess kurtosis & zero-variance z_vals',
     summary:
-      'Code review on PR #747 (authored by M-Colley) checking standardized moment definitions, excess kurtosis consistency, and zero-variance edge cases in z_vals.',
+      'Code review on PR #747 (authored by M-Colley) verifying standardized moments/excess kurtosis and catching an eager z_vals zero-variance warning later fixed in commit dc3da1b before merge.',
     snippetTitle: 'Review Notes — PR #747',
     snippet: `// Authored by M-Colley · Reviewed by Mohith GR
-// Checked zero-variance handling in z_vals and excess kurtosis convention`,
+// Caught eager (from_dist - mean) / std division warning for std == 0 (fixed in dc3da1b)`,
   },
   {
     id: 'OSS-006',
