@@ -62,7 +62,7 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
                 GR<span className="hero-title-accent" aria-hidden="true">.</span>
               </span>
               <span className="poster-index-note">
-                CS @ Scaler SoT<br />BS Data Science @ IIT Madras
+                CS @ Scaler SoT · BS @ IIT Madras<br />Class of 2029 · Bengaluru
               </span>
             </span>
           </span>
@@ -104,7 +104,7 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
             <div className="proof-number">03</div>
             <div className="proof-title">SciPy v2.0.0rc1 Author List</div>
             <div className="proof-detail">
-              2 merged SciPy fixes (ndimage &amp; spatial.distance) + statsmodels #10704.
+              3 merged PRs in SciPy and statsmodels fixing out-of-bounds reads and numerical edge cases.
             </div>
             <span className="proof-cta">Inspect PR Diffs →</span>
           </button>

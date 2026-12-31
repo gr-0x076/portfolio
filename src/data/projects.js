@@ -237,7 +237,7 @@ export const labArchive = [
     name: 'Enterprise Assistant (V1)',
     tag: 'Grounded RAG',
     tech: 'BM25 · MiniLM · Groq · Streamlit',
-    metric: '5/5 Abstain · 8 Tests',
+    metric: 'R@5 0.364 · 5/5 Abstain',
     url: 'https://github.com/gr-0x076/enterprise-assistant',
     live: null,
     desc: 'Minimal hybrid BM25 + dense RRF RAG over a 62-page handbook with [p. X] citation verification, raw cosine abstention (0.40), and offline Recall@5/MRR@5 eval.',

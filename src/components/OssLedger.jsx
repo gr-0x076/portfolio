@@ -32,8 +32,9 @@ export default function OssLedger() {
               Upstream fixes in <em>production libraries</em>
             </h2>
             <p className="oss-header-note">
-              Credited in the SciPy <code>v2.0.0rc1</code> release author list. Exact diffs pulled
-              from GitHub — expand any row to inspect the patch.
+              3 merged PRs in SciPy and statsmodels fixing out-of-bounds reads and numerical edge
+              cases — credited in the SciPy <code>v2.0.0rc1</code> release author list. Expand any
+              row to inspect the patch.
             </p>
           </div>
           <div className="oss-watermark" aria-hidden="true">
