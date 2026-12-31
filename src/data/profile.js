@@ -145,8 +145,8 @@ export const profile = {
     },
     {
       period: 'DEC 2026',
-      title: 'Matplotlib PR & ConvNeXt-Tiny Vision',
-      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB; reviewed PreliZ #747 (fix landed in dc3da1b) and opened Matplotlib #32900 logit overflow fix.',
+      title: 'Matplotlib PR, ConvNeXt-Tiny & RAG V1',
+      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB, finished Enterprise Assistant V1 (hybrid RRF, citation checks, abstention eval), reviewed PreliZ #747, and opened Matplotlib #32900.',
     },
   ],
 };
