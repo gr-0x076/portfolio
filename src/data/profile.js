@@ -146,7 +146,7 @@ export const profile = {
     {
       period: 'DEC 2026',
       title: 'Matplotlib PR, ConvNeXt-Tiny & RAG V1',
-      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB, finished Enterprise Assistant V1 (hybrid RRF, citation checks, abstention eval), reviewed PreliZ #747, and opened Matplotlib #32900.',
+      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB, shipped Enterprise Assistant V1 & ContextMesh V1 (hybrid RRF, SigLIP, citation checks, abstention), reviewed PreliZ #747, and opened Matplotlib #32900.',
     },
   ],
 };

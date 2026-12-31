@@ -72,18 +72,18 @@ function ProjectVisual({ project }) {
       <div className="proj-visual proj-visual-diagram" aria-hidden="true">
         <div className="mini-bars">
           <div className="mini-bar-row">
-            <span>content_match</span>
+            <span>transcript_only</span>
             <div className="mini-bar-track">
-              <div className="mini-bar-fill" style={{ width: '40%' }} />
+              <div className="mini-bar-fill" style={{ width: '35.4%' }} />
             </div>
-            <strong>1.0×</strong>
+            <strong>0.354</strong>
           </div>
           <div className="mini-bar-row">
-            <span>entity_match</span>
+            <span>hybrid + SigLIP*</span>
             <div className="mini-bar-track">
               <div className="mini-bar-fill is-accent" style={{ width: '100%' }} />
             </div>
-            <strong>2.5×</strong>
+            <strong>1.000</strong>
           </div>
           <div className="mini-modal-chips">
             <span>PDF</span>

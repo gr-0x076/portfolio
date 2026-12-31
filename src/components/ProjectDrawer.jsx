@@ -250,41 +250,42 @@ function RecSysBenchmarks({ benchmarks }) {
 }
 
 function ContextMeshSandbox() {
-  const [contentMatches, setContentMatches] = useState(4);
-  const [entityMatches, setEntityMatches] = useState(2);
-  const score = (contentMatches * 1.0 + entityMatches * 2.5).toFixed(1);
+  const [bm25Rank, setBm25Rank] = useState(2);
+  const [denseRank, setDenseRank] = useState(1);
+  const k = 60;
+  const rrf = (1 / (k + bm25Rank) + 1 / (k + denseRank)).toFixed(4);
 
   return (
     <div className="sim-box">
       <div style={{ display: 'grid', gap: 14 }}>
         <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-dim)' }}>
-          content_matches: <strong style={{ color: 'var(--ink)' }}>{contentMatches}</strong> × 1.0
+          bm25_rank: <strong style={{ color: 'var(--ink)' }}>#{bm25Rank}</strong>
           <input
             type="range"
-            min="0"
-            max="12"
-            value={contentMatches}
-            onChange={(e) => setContentMatches(Number(e.target.value))}
+            min="1"
+            max="20"
+            value={bm25Rank}
+            onChange={(e) => setBm25Rank(Number(e.target.value))}
             style={{ width: '100%', accentColor: 'var(--accent)', marginTop: 6 }}
           />
         </label>
         <label style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink-dim)' }}>
-          entity_matches: <strong style={{ color: 'var(--ink)' }}>{entityMatches}</strong> × 2.5
+          dense_rank (MiniLM): <strong style={{ color: 'var(--ink)' }}>#{denseRank}</strong>
           <input
             type="range"
-            min="0"
-            max="8"
-            value={entityMatches}
-            onChange={(e) => setEntityMatches(Number(e.target.value))}
+            min="1"
+            max="20"
+            value={denseRank}
+            onChange={(e) => setDenseRank(Number(e.target.value))}
             style={{ width: '100%', accentColor: 'var(--accent)', marginTop: 6 }}
           />
         </label>
         <div className="sim-log">
-          weighted_score = ({contentMatches} × 1.0) + ({entityMatches} × 2.5) ={' '}
-          <strong style={{ color: 'var(--merged-ink)', fontSize: 14 }}>{score}</strong>
+          rrf_score = 1/(60 + {bm25Rank}) + 1/(60 + {denseRank}) ={' '}
+          <strong style={{ color: 'var(--merged-ink)', fontSize: 14 }}>{rrf}</strong>
           <br />
           <span style={{ color: 'var(--ink-faint)' }}>
-            Entity matches carry 2.5× weight so provenance chunks referencing exact entities outrank generic keyword hits.
+            RRF merges unbounded BM25 scores and cosine similarities by rank; abstention uses raw dense/BM25/SigLIP thresholds rather than normalized RRF.
           </span>
         </div>
       </div>

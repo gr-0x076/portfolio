@@ -216,15 +216,15 @@ def main():
 
     story.append(
         Paragraph(
-            '<b>ContextMesh — Multimodal RAG Pipeline</b> | <i>Python, PyMuPDF, Tesseract, Whisper, OpenCV, MoviePy, Groq, Streamlit</i> | '
+            '<b>ContextMesh — Multimodal RAG Pipeline</b> | <i>Python, faster-whisper, OpenCV, BM25, MiniLM, SigLIP, Groq, Streamlit</i> | '
             '<a href="https://github.com/gr-0x076/multimodal_rag" color="#4b5563">GitHub</a>',
             st["role"],
         )
     )
     story.append(
         bullet(
-            "Built end-to-end across ingestion, schema, retrieval, grounding, and UI: unified <i>Evidence</i> dataclass preserving source, page, and timestamp provenance "
-            "with weighted overlap ranking (<i>content_matches * 1.0 + entity_matches * 2.5</i>), grounded Groq prompts, and pytest suites.",
+            "Indexes scene-change keyframes, 40s speech windows, PDFs, and diagrams with hybrid BM25+MiniLM RRF, optional SigLIP visual recall "
+            "(recovering mangled diagram OCR: 0.50-&gt;1.00 visual R@5 on starter fixture), inline citation checks, two-layer abstention, and 19 pytest tests.",
             st,
         )
     )
