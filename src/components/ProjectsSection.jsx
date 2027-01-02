@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { flagshipProjects } from '../data/projects';
+import SlidingFilterTabs from './SlidingFilterTabs';
 
 const CATEGORIES = ['All', 'AI & RAG', 'Systems & Backend', 'ML & Vision'];
+const CATEGORY_ITEMS = CATEGORIES.map((c) => ({ value: c, label: c }));
 
 const BENTO_SPANS = {
   cassava: 'proj-span-7',
@@ -36,7 +38,8 @@ function ProjectVisual({ project }) {
             <rect x="96" y="22" width="76" height="44" rx="4" />
             <rect x="188" y="22" width="76" height="44" rx="4" />
             <rect x="280" y="22" width="76" height="44" rx="4" stroke="var(--card-accent)" />
-            <path d="M80 44h16M172 44h16M264 44h16" stroke="var(--card-accent)" strokeWidth="1.4" />
+            <path d="M80 44h16M172 44h16M264 44h16" stroke="currentColor" strokeOpacity="0.24" strokeWidth="1.4" />
+            <path className="task-cable-line" d="M80 44h16M172 44h16M264 44h16" stroke="var(--card-accent)" strokeWidth="2" />
           </g>
           <g fontFamily="JetBrains Mono, monospace" fontSize="9.5" textAnchor="middle" fill="currentColor">
             <text x="42" y="42" fontWeight="600">4 BLPR</text>
@@ -123,6 +126,7 @@ function ProjectVisual({ project }) {
     <div className="proj-visual proj-visual-diagram" aria-hidden="true">
       <svg viewBox="0 0 360 72" className="proj-svg">
         <line x1="28" y1="30" x2="332" y2="30" stroke="currentColor" strokeOpacity="0.26" strokeWidth="1.4" />
+        <line className="task-cable-line" x1="28" y1="30" x2="332" y2="30" stroke="var(--card-accent)" strokeWidth="2" />
         {nodes.map((lbl, i) => {
           const cx = 28 + i * 50.6;
           const active = i === 0 || i === 4 || i === 6;
@@ -172,20 +176,13 @@ export default function ProjectsSection({ onSelectProject }) {
             <h2 className="section-title">
               Six builds, <em>illustrated &amp; solo-first</em>
             </h2>
-            <div className="filter-row" role="tablist" aria-label="Filter projects by category" style={{ marginBottom: 0 }}>
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={category === cat}
-                  className={`filter-tab ${category === cat ? 'is-active' : ''}`}
-                  onClick={() => setCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+            <SlidingFilterTabs
+              items={CATEGORY_ITEMS}
+              activeValue={category}
+              onChange={setCategory}
+              ariaLabel="Filter projects by category"
+              className="filter-row-compact"
+            />
           </div>
         </div>
 

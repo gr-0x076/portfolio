@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, GitPullRequest } from 'lucide-react';
 import { ossContributions } from '../data/oss';
 import { profile } from '../data/profile';
+import SlidingFilterTabs from './SlidingFilterTabs';
 
 const FILTERS = ['ALL', 'MERGED', 'IN REVIEW', 'OTHER'];
 
@@ -14,6 +15,24 @@ function getBadgeClass(status) {
 export default function OssLedger() {
   const [filter, setFilter] = useState('ALL');
   const [openId, setOpenId] = useState('OSS-003');
+  const ledgerRef = useRef(null);
+  const [glide, setGlide] = useState({ y: 0, h: 0, show: false });
+
+  const tabItems = useMemo(
+    () =>
+      FILTERS.map((f) => {
+        const count =
+          f === 'ALL'
+            ? ossContributions.length
+            : f === 'MERGED'
+              ? ossContributions.filter((o) => o.status === 'MERGED').length
+              : f === 'IN REVIEW'
+                ? ossContributions.filter((o) => o.status === 'IN REVIEW').length
+                : ossContributions.filter((o) => o.status !== 'MERGED' && o.status !== 'IN REVIEW').length;
+        return { value: f, label: `${f} (${count})` };
+      }),
+    []
+  );
 
   const visible = useMemo(() => {
     if (filter === 'ALL') return ossContributions;
@@ -21,6 +40,15 @@ export default function OssLedger() {
     if (filter === 'IN REVIEW') return ossContributions.filter((o) => o.status === 'IN REVIEW');
     return ossContributions.filter((o) => o.status !== 'MERGED' && o.status !== 'IN REVIEW');
   }, [filter]);
+
+  const moveGlide = (e) => {
+    const container = ledgerRef.current;
+    const btn = e.currentTarget;
+    if (!container || !btn) return;
+    const cRect = container.getBoundingClientRect();
+    const bRect = btn.getBoundingClientRect();
+    setGlide({ y: bRect.top - cRect.top, h: bRect.height, show: true });
+  };
 
   return (
     <section id="oss" className="section band-elev">
@@ -32,9 +60,8 @@ export default function OssLedger() {
               Upstream fixes in <em>production libraries</em>
             </h2>
             <p className="oss-header-note">
-              3 merged PRs in SciPy and statsmodels fixing out-of-bounds reads and numerical edge
-              cases — credited in the SciPy <code>v2.0.0rc1</code> release author list. Expand any
-              row to inspect the patch.
+              Credited in the SciPy <code>v2.0.0rc1</code> release author list. Exact diffs pulled
+              from GitHub — expand any row to inspect the patch.
             </p>
           </div>
           <div className="oss-watermark" aria-hidden="true">
@@ -43,32 +70,30 @@ export default function OssLedger() {
           </div>
         </header>
 
-        <div className="filter-row" role="tablist" aria-label="Filter open-source contributions">
-          {FILTERS.map((f) => {
-            const count =
-              f === 'ALL'
-                ? ossContributions.length
-                : f === 'MERGED'
-                  ? ossContributions.filter((o) => o.status === 'MERGED').length
-                  : f === 'IN REVIEW'
-                    ? ossContributions.filter((o) => o.status === 'IN REVIEW').length
-                    : ossContributions.filter((o) => o.status !== 'MERGED' && o.status !== 'IN REVIEW').length;
-            return (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={filter === f}
-                className={`filter-tab ${filter === f ? 'is-active' : ''}`}
-                onClick={() => setFilter(f)}
-              >
-                {f} ({count})
-              </button>
-            );
-          })}
-        </div>
+        <SlidingFilterTabs
+          items={tabItems}
+          activeValue={filter}
+          onChange={(val) => {
+            setFilter(val);
+            setGlide((g) => ({ ...g, show: false }));
+          }}
+          ariaLabel="Filter open-source contributions"
+        />
 
-        <div className="oss-ledger" data-reveal>
+        <div
+          ref={ledgerRef}
+          className="oss-ledger has-glide"
+          data-reveal
+          onPointerLeave={() => setGlide((g) => ({ ...g, show: false }))}
+        >
+          <span
+            className={`glide-highlight ${glide.show ? 'is-visible' : ''}`}
+            style={{
+              height: `${glide.h}px`,
+              transform: `translate3d(0, ${glide.y}px, 0)`,
+            }}
+            aria-hidden="true"
+          />
           {visible.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -77,7 +102,12 @@ export default function OssLedger() {
                   type="button"
                   className="oss-row-btn"
                   aria-expanded={isOpen}
-                  onClick={() => setOpenId(isOpen ? null : item.id)}
+                  onPointerEnter={moveGlide}
+                  onFocus={moveGlide}
+                  onClick={() => {
+                    setOpenId(isOpen ? null : item.id);
+                    setGlide((g) => ({ ...g, show: false }));
+                  }}
                 >
                   <span className="oss-id">{item.id}</span>
                   <span className="oss-repo">
@@ -149,7 +179,6 @@ export default function OssLedger() {
             target="_blank"
             rel="noreferrer"
             className="text-link"
-            data-cursor="OPEN"
           >
             Full debugging notes in Work Journal
             <ArrowUpRight size={13} />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Download, FileText, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, Mail, Send } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export default function ContactSection({ onOpenCv, onOpenTerminal }) {
@@ -45,9 +45,35 @@ export default function ContactSection({ onOpenCv, onOpenTerminal }) {
               <div className="monolith-direct-row">
                 <Mail size={15} />
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                <button type="button" className="monolith-copy-btn" onClick={handleCopyEmail}>
-                  {copied ? <Check size={11} /> : <Copy size={11} />}
-                  {copied ? 'Copied' : 'Copy'}
+                <button
+                  type="button"
+                  className={`monolith-copy-btn carbon-copy ${copied ? 'is-copied' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-live="polite"
+                >
+                  <span className="carbon-copy-icon" aria-hidden="true">
+                    {copied ? (
+                      <svg viewBox="0 0 14 14" width="12" height="12" fill="none">
+                        <path
+                          className="carbon-check-path"
+                          d="M2.5 7.4L5.6 10.5L11.5 3.8"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 14 14" width="12" height="12" fill="none">
+                        <rect x="4.5" y="4.5" width="7" height="7" rx="1.2" stroke="currentColor" strokeWidth="1.3" />
+                        <path d="M9.5 4.5V3.4C9.5 2.74 8.96 2.2 8.3 2.2H3.4C2.74 2.2 2.2 2.74 2.2 3.4V8.3C2.2 8.96 2.74 9.5 3.4 9.5H4.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="carbon-copy-labels">
+                    <span className="carbon-lbl-a">Copy</span>
+                    <span className="carbon-lbl-b">Copied</span>
+                  </span>
                 </button>
               </div>
             </div>

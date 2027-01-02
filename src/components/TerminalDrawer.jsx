@@ -46,6 +46,7 @@ function longestCommonPrefix(list) {
 
 export default function TerminalDrawer({
   open,
+  theme = 'light',
   onClose,
   onSelectProject,
   onOpenCv,
@@ -325,6 +326,32 @@ export default function TerminalDrawer({
             <div key={i} className={`term-line term-${line.type}`}>
               {line.text}
             </div>
+          ))}
+        </div>
+
+        {/* Clickable matte Chalk keycap shortcuts */}
+        <div className="term-keycaps" role="group" aria-label="Quick shell commands">
+          {[
+            'whoami',
+            'ls oss',
+            'cat cassava',
+            'skills',
+            theme === 'light' ? 'theme dark' : 'theme light',
+            'cv',
+            'clear',
+          ].map((cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              className="term-keycap"
+              onClick={() => {
+                exec(cmd);
+                setInput('');
+                inputRef.current?.focus();
+              }}
+            >
+              {cmd}
+            </button>
           ))}
         </div>
 

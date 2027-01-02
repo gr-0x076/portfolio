@@ -1,8 +1,21 @@
+import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { labArchive } from '../data/projects';
 import { profile } from '../data/profile';
 
 export default function LabArchive() {
+  const tableRef = useRef(null);
+  const [glide, setGlide] = useState({ y: 0, h: 0, show: false });
+
+  const moveGlide = (e) => {
+    const container = tableRef.current;
+    const row = e.currentTarget;
+    if (!container || !row) return;
+    const cRect = container.getBoundingClientRect();
+    const rRect = row.getBoundingClientRect();
+    setGlide({ y: rRect.top - cRect.top, h: rRect.height, show: true });
+  };
+
   return (
     <section id="lab" className="section band-elev">
       <div className="container">
@@ -15,7 +28,20 @@ export default function LabArchive() {
           </span>
         </div>
 
-        <div className="archive-table" data-reveal>
+        <div
+          ref={tableRef}
+          className="archive-table has-glide"
+          data-reveal
+          onPointerLeave={() => setGlide((g) => ({ ...g, show: false }))}
+        >
+          <span
+            className={`glide-highlight ${glide.show ? 'is-visible' : ''}`}
+            style={{
+              height: `${glide.h}px`,
+              transform: `translate3d(0, ${glide.y}px, 0)`,
+            }}
+            aria-hidden="true"
+          />
           {labArchive.map((item, idx) => (
             <a
               key={item.name}
@@ -23,6 +49,8 @@ export default function LabArchive() {
               target="_blank"
               rel="noreferrer"
               className="archive-row"
+              onPointerEnter={moveGlide}
+              onFocus={moveGlide}
             >
               <span className="archive-num">0{idx + 1}</span>
               <div>

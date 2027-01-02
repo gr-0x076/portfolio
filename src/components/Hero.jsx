@@ -4,6 +4,7 @@ import { profile } from '../data/profile';
 
 export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerminal }) {
   const heroRef = useRef(null);
+  const magBtnRef = useRef(null);
 
   // Pure CSS radial mask blueprint spotlight revealing crisp '+' drafting crosshairs on hover
   const handlePointerMove = (e) => {
@@ -16,6 +17,29 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
 
   const handlePointerLeave = () => {
     heroRef.current?.style.setProperty('--spot-op', '0');
+  };
+
+  // Subtle +/-3px magnetic pull on primary CTA (fine pointers only, respects reduced motion)
+  const handleMagMove = (e) => {
+    if (!magBtnRef.current) return;
+    if (
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const r = magBtnRef.current.getBoundingClientRect();
+    const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 3;
+    const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
+    const clamp = (v) => Math.max(-3, Math.min(3, v));
+    magBtnRef.current.style.setProperty('--mag-x', `${clamp(dx).toFixed(2)}px`);
+    magBtnRef.current.style.setProperty('--mag-y', `${clamp(dy).toFixed(2)}px`);
+  };
+
+  const handleMagLeave = () => {
+    if (!magBtnRef.current) return;
+    magBtnRef.current.style.setProperty('--mag-x', '0px');
+    magBtnRef.current.style.setProperty('--mag-y', '0px');
   };
 
   return (
@@ -135,9 +159,16 @@ export default function Hero({ onExploreSystems, onJumpOss, onOpenCv, onOpenTerm
             </div>
 
             <div className="hero-cta-row">
-              <button type="button" className="btn btn-primary" onClick={onExploreSystems}>
+              <button
+                ref={magBtnRef}
+                type="button"
+                className="btn btn-primary btn-magnetic"
+                onClick={onExploreSystems}
+                onPointerMove={handleMagMove}
+                onPointerLeave={handleMagLeave}
+              >
                 Explore Systems
-                <ArrowDownRight size={15} />
+                <ArrowDownRight size={15} className="btn-arrow-se" />
               </button>
               <button type="button" className="btn btn-ghost" onClick={onOpenCv}>
                 <FileText size={14} />

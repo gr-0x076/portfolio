@@ -26,20 +26,24 @@ function PulseSimulator() {
   const [hasMitigation, setHasMitigation] = useState(false);
   const [hasRootCause, setHasRootCause] = useState(false);
   const [log, setLog] = useState('Incident #409 created · SHA-256 fingerprint linked · status = FIRED');
+  const [stamp, setStamp] = useState({ kind: '', seq: 0 });
 
   const allowed = PULSE_TRANSITIONS[state] || [];
 
   const transitionTo = (next) => {
     if (next === 'MITIGATED' && !hasMitigation) {
       setLog(`GUARD BLOCKED: ${state} -> ${next} requires mitigationSummary. Check the box above.`);
+      setStamp((prev) => ({ kind: 'reject', seq: prev.seq + 1 }));
       return;
     }
     if (next === 'RESOLVED' && !hasRootCause) {
       setLog(`GUARD BLOCKED: ${state} -> ${next} requires rootCauseCategory + description.`);
+      setStamp((prev) => ({ kind: 'reject', seq: prev.seq + 1 }));
       return;
     }
     setLog(`${state} ──> ${next} · transition validated & broadcast via Socket.IO room`);
     setState(next);
+    setStamp((prev) => ({ kind: 'accept', seq: prev.seq + 1 }));
   };
 
   return (
@@ -69,6 +73,7 @@ function PulseSimulator() {
             setHasMitigation(false);
             setHasRootCause(false);
             setLog('Incident #409 reset · status = FIRED');
+            setStamp({ kind: '', seq: 0 });
           }}
         >
           <RotateCcw size={11} />
@@ -94,7 +99,12 @@ function PulseSimulator() {
         })}
       </div>
 
-      <div className="sim-log">{log}</div>
+      <div
+        key={stamp.seq}
+        className={`sim-log ${stamp.kind === 'reject' ? 'is-stamp-reject' : stamp.kind === 'accept' ? 'is-stamp-accept' : ''}`}
+      >
+        {log}
+      </div>
     </div>
   );
 }

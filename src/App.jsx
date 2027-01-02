@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -58,9 +59,62 @@ export default function App() {
     }
   }, [theme]);
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
+  // Circular Theme Pour via native View Transitions API (graceful instant fallback)
+  const applyThemeWithPour = useCallback((nextThemeOrFn, origin) => {
+    const next = typeof nextThemeOrFn === 'function' ? nextThemeOrFn(theme) : nextThemeOrFn;
+    if (next === theme) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof document.startViewTransition !== 'function') {
+      setTheme(next);
+      return;
+    }
+
+    const fallbackX = window.innerWidth - 160;
+    const fallbackY = 36;
+    const x = origin?.x ?? fallbackX;
+    const y = origin?.y ?? fallbackY;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => {
+        setTheme(next);
+      });
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 440,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
+  }, [theme]);
+
+  const handleToggleTheme = useCallback((e) => {
+    const rect = e?.currentTarget?.getBoundingClientRect?.();
+    const origin = rect
+      ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      : undefined;
+    applyThemeWithPour(theme === 'light' ? 'dark' : 'light', origin);
+  }, [applyThemeWithPour, theme]);
+
+  const handleSetTheme = useCallback((next) => {
+    applyThemeWithPour(next);
+  }, [applyThemeWithPour]);
 
   // Calm smooth scroll via Lenis, explicitly yielding wheel/touch inside [data-lenis-prevent] modals
   useEffect(() => {
@@ -261,10 +315,11 @@ export default function App() {
 
       <TerminalDrawer
         open={terminalOpen}
+        theme={theme}
         onClose={() => setTerminalOpen(false)}
         onSelectProject={setSelectedProject}
         onOpenCv={() => setCvOpen(true)}
-        onSetTheme={setTheme}
+        onSetTheme={handleSetTheme}
       />
 
       <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />

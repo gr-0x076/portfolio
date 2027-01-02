@@ -1337,6 +1337,347 @@ img { display: block; max-width: 100%; }
 .cv-block p, .cv-block li { font-size: 13.5px; color: var(--ink-dim); line-height: 1.55; }
 .cv-block ul { list-style: disc; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
 
+/* =========================================================
+   MICRO-INTERACTIONS LAYER (Pure CSS + View Transitions API)
+   1. Carbon Copy  2. Chalk Keycap Travel  3. Gliding Report Reader
+   4. Sliding Filter Pill  5. Circular Theme Pour
+   6. Hover Task Cable + Stamp Detent/Reject  7. Terminal Keycaps
+   8. Micro-Magnetic Primary CTA
+   ========================================================= */
+
+/* 1. Tactile Carbon Copy Email Button */
+.carbon-copy {
+  position: relative;
+  overflow: hidden;
+  min-width: 78px;
+  height: 28px;
+  padding: 0 11px;
+  justify-content: center;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.12s var(--ease-expo), box-shadow 0.12s var(--ease-expo), border-color 0.2s ease, color 0.2s ease;
+}
+:root[data-theme='dark'] .carbon-copy {
+  box-shadow: 0 2px 0 rgba(20, 22, 25, 0.16);
+}
+.carbon-copy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--invert-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-expo);
+  z-index: 0;
+}
+.carbon-copy.is-copied {
+  border-color: var(--invert-accent);
+  color: var(--invert-on-accent);
+}
+.carbon-copy.is-copied::before {
+  transform: scaleX(1);
+}
+.carbon-copy:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+.carbon-copy-icon,
+.carbon-copy-labels {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+}
+.carbon-copy-labels {
+  position: relative;
+  display: inline-block;
+  height: 13px;
+  line-height: 13px;
+  overflow: hidden;
+  width: 44px;
+  text-align: left;
+}
+.carbon-lbl-a,
+.carbon-lbl-b {
+  display: block;
+  transition: transform 0.32s var(--ease-expo), opacity 0.24s ease;
+}
+.carbon-lbl-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(115%);
+  opacity: 0;
+}
+.carbon-copy.is-copied .carbon-lbl-a {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+.carbon-copy.is-copied .carbon-lbl-b {
+  transform: translateY(0);
+  opacity: 1;
+}
+.carbon-check-path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: carbonDraw 0.32s var(--ease-expo) 0.06s forwards;
+}
+@keyframes carbonDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 2. Matte Chalk Keycap Travel & Directional Arrow Glide */
+.btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.12s var(--ease-expo),
+    transform 0.16s var(--ease-expo);
+}
+.btn-primary {
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+}
+.btn-primary:hover {
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1px), 0);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+}
+.btn-primary:active {
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1.5px), 0);
+  box-shadow: 0 0 0 transparent;
+}
+.btn-ghost {
+  box-shadow: 0 2px 0 var(--line);
+}
+.btn-ghost:hover {
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) - 1px), 0);
+  box-shadow: 0 3px 0 var(--accent-border);
+}
+.btn-ghost:active {
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) + 1.5px), 0);
+  box-shadow: 0 0 0 transparent;
+}
+.btn-magnetic {
+  will-change: transform;
+}
+.btn-arrow-se {
+  transition: transform 0.24s var(--ease-expo);
+}
+.btn:hover .btn-arrow-se {
+  transform: translate(2px, 2px);
+}
+.project-cta svg,
+.archive-arrow svg {
+  transition: transform 0.22s var(--ease-expo);
+}
+.project-card:hover .project-cta svg,
+.archive-row:hover .archive-arrow svg {
+  transform: translate(2px, -2px);
+}
+
+.nav-pill {
+  box-shadow: 0 2px 0 var(--line);
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.12s var(--ease-expo), box-shadow 0.12s var(--ease-expo);
+}
+.nav-pill:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+.nav-pill-kbd {
+  box-shadow: 0 1.5px 0 var(--line-strong);
+}
+
+.monolith-btn-primary {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  transition: opacity 0.18s ease, transform 0.14s var(--ease-expo), box-shadow 0.14s var(--ease-expo);
+}
+.monolith-btn-primary:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+.monolith-btn-ghost {
+  box-shadow: 0 2px 0 var(--invert-line);
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.14s var(--ease-expo), box-shadow 0.14s var(--ease-expo);
+}
+.monolith-btn-ghost:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+
+.sim-state-btn.is-allowed {
+  box-shadow: 0 1.5px 0 var(--line-strong);
+}
+.sim-state-btn.is-allowed:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* 3. Gliding Report Reader Highlight Band (OssLedger + LabArchive) */
+.has-glide {
+  position: relative;
+}
+.glide-highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 6.5%, var(--bg-card));
+  border-left: 2px solid var(--accent);
+  opacity: 0;
+  transition:
+    transform 0.28s var(--ease-expo),
+    height 0.28s var(--ease-expo),
+    opacity 0.2s ease;
+  will-change: transform, height;
+}
+.glide-highlight.is-visible {
+  opacity: 1;
+}
+.oss-ledger.has-glide .oss-row,
+.archive-table.has-glide .archive-row {
+  position: relative;
+  z-index: 1;
+}
+.oss-ledger.has-glide .oss-row:hover {
+  background: transparent;
+}
+.oss-ledger.has-glide .oss-row.is-open {
+  background: var(--bg-hover-row);
+}
+.archive-table.has-glide .archive-row:hover {
+  background: transparent;
+}
+
+/* 4. Sliding Active Pill on Filter Tabs */
+.filter-row-sliding {
+  position: relative;
+  align-items: center;
+}
+.filter-row-compact {
+  margin-bottom: 0;
+}
+.filter-slide-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 55%, #000000);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 0.34s var(--ease-expo),
+    width 0.34s var(--ease-expo),
+    height 0.24s var(--ease-expo),
+    opacity 0.18s ease;
+  will-change: transform, width;
+}
+.filter-slide-pill.is-ready {
+  opacity: 1;
+}
+.filter-row-sliding .filter-tab {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-color: var(--line-strong);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.filter-row-sliding .filter-tab.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-on-primary);
+}
+
+/* 5. Circular Theme Pour (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 6. Hover-Only Task Cable Flow + Stamp Accept/Reject Feedback */
+.task-cable-line {
+  stroke-dasharray: 5 6;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.project-card:hover .task-cable-line,
+.project-card:focus-visible .task-cable-line {
+  opacity: 1;
+  animation: cableFlow 0.9s linear infinite;
+}
+@keyframes cableFlow {
+  from { stroke-dashoffset: 22; }
+  to { stroke-dashoffset: 0; }
+}
+
+.sim-log.is-stamp-reject {
+  border-color: var(--accent);
+  animation: stampReject 0.26s var(--ease-out);
+}
+.sim-log.is-stamp-accept {
+  border-color: var(--merged-border);
+  animation: stampSettle 0.24s var(--ease-expo);
+}
+@keyframes stampReject {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-4px); }
+  48% { transform: translateX(4px); }
+  74% { transform: translateX(-2px); }
+}
+@keyframes stampSettle {
+  0% { transform: scale(0.985); }
+  65% { transform: scale(1.005); }
+  100% { transform: scale(1); }
+}
+
+/* 7. Clickable Matte Chalk Keycaps inside POSIX Shell */
+.term-keycaps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+.term-keycap {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: #D8D6D0;
+  background: #1C2026;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 3px 9px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s var(--ease-expo), box-shadow 0.1s var(--ease-expo), border-color 0.18s ease, color 0.18s ease;
+}
+.term-keycap:hover {
+  border-color: var(--term-accent);
+  color: var(--term-accent);
+}
+.terminal-window.is-sage .term-keycap:hover {
+  border-color: #82BD99;
+  color: #82BD99;
+}
+.term-keycap:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 0 0 transparent;
+}
+
 @media print {
   body * { visibility: hidden; }
   .cv-printable, .cv-printable * { visibility: visible; }
@@ -1347,5 +1688,7 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
+  .task-cable-line { animation: none !important; }
+  .btn-magnetic { transform: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
