@@ -58,7 +58,7 @@ export const flagshipProjects = [
     category: 'Systems & Backend',
     year: '2026',
     role: 'Solo Full-Stack Build',
-    event: 'IIT Madras MAD-1 · Private Academic Repo',
+    event: 'IIT Madras MAD-1 · Case Study Public (Repo Private)',
     accent: '#7C93B8',
     accentLight: '#2E4A75',
     summary:
@@ -69,7 +69,7 @@ export const flagshipProjects = [
     ],
     stack: ['Python', 'Flask', 'SQLAlchemy', 'SQLite', 'OpenAPI 3.0.3'],
     githubUrl: null,
-    notesUrl: null,
+    notesUrl: 'https://github.com/gr-0x076/work-journal/blob/main/projects/exam-management-portal.md',
     liveUrl: null,
     problem:
       'Managing examiner slots, booking windows, rubric caps, and rescheduling without silent corruption or unauthorized access across three academic roles.',
@@ -79,7 +79,7 @@ export const flagshipProjects = [
       'Server-side invariants enforce slot-creation/booking windows, rubric caps against exam max marks, deletion guards on evaluated rubrics, examiner time-overlap checks, and reschedule guards.',
     ],
     tradeoff:
-      'Academic submission repository is kept private per IIT Madras honor guidelines; architecture and invariant breakdown are documented here.',
+      'Source code sits in a private GitHub repo while the IIT Madras term concludes; the architecture, ER diagram, OpenAPI paths, and invariant breakdown are published in the public case study.',
     interactiveType: 'exam-portal',
     rbacMatrix: [
       { role: 'Admin', perms: ['Approve/deactivate examiners', 'Define exam schedules & max marks', 'Reassign slots w/ overlap guard'] },
