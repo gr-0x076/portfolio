@@ -145,8 +145,13 @@ export const profile = {
     },
     {
       period: 'DEC 2026',
-      title: 'Matplotlib PR, ConvNeXt-Tiny & RAG V1',
-      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB, shipped Enterprise Assistant V1 & ContextMesh V1 (hybrid RRF, SigLIP, citation checks, abstention), reviewed PreliZ #747, and opened Matplotlib #32900.',
+      title: 'Matplotlib PR & ConvNeXt-Tiny',
+      detail: 'Scaled Cassava Leaf Disease to 0.8875 Kaggle Private LB, built the Enterprise Assistant single-PDF RAG baseline, reviewed PreliZ #747, and opened Matplotlib #32900.',
+    },
+    {
+      period: 'JAN 2027',
+      title: 'ContextMesh Claim Verifier & EMP Case Study',
+      detail: 'Upgraded ContextMesh (28 commits, 50 test functions, 29-node dev set R@5 0.950, 10/10 live Layer-2 abstention, 66-case claim verifier eval) and published the EMP architecture case study.',
     },
   ],
 };

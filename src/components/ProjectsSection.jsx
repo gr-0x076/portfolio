@@ -7,12 +7,12 @@ const CATEGORIES = ['All', 'AI & RAG', 'Systems & Backend', 'ML & Vision'];
 const CATEGORY_ITEMS = CATEGORIES.map((c) => ({ value: c, label: c }));
 
 const BENTO_SPANS = {
-  cassava: 'proj-span-7',
-  'exam-portal': 'proj-span-5',
+  cassava: 'proj-span-6',
+  contextmesh: 'proj-span-6',
+  'exam-portal': 'proj-span-7',
   'posix-shell': 'proj-span-5',
-  contextmesh: 'proj-span-7',
-  'intent-rec': 'proj-span-6',
   pulse: 'proj-span-6',
+  'intent-rec': 'proj-span-6',
 };
 
 function ProjectVisual({ project }) {
@@ -77,16 +77,16 @@ function ProjectVisual({ project }) {
           <div className="mini-bar-row">
             <span>transcript_only</span>
             <div className="mini-bar-track">
-              <div className="mini-bar-fill" style={{ width: '35.4%' }} />
+              <div className="mini-bar-fill" style={{ width: '34.2%' }} />
             </div>
-            <strong>0.354</strong>
+            <strong>0.342</strong>
           </div>
           <div className="mini-bar-row">
             <span>hybrid + SigLIP*</span>
             <div className="mini-bar-track">
-              <div className="mini-bar-fill is-accent" style={{ width: '100%' }} />
+              <div className="mini-bar-fill is-accent" style={{ width: '95%' }} />
             </div>
-            <strong>1.000</strong>
+            <strong>0.950</strong>
           </div>
           <div className="mini-modal-chips">
             <span>PDF</span>
